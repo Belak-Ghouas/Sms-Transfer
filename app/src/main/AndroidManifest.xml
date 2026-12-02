@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <uses-feature
+        android:name="android.hardware.telephony"
+        android:required="false" />
+
     <uses-permission android:name="android.permission.RECEIVE_SMS" />
     <uses-permission android:name="android.permission.SEND_SMS" />
     <uses-permission android:name="android.permission.INTERNET" />
@@ -16,11 +20,14 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.SmsPipe">
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="@string/admob_app_id" />
         <activity
             android:name=".view.MainActivity"
             android:exported="false"
             android:theme="@style/Theme.SmsPipe"
-            android:screenOrientation="portrait"
+            android:screenOrientation="fullSensor"
             android:label="@string/title_activity_main">
             <meta-data
                 android:name="android.app.lib_name"
@@ -39,12 +46,10 @@
         </activity>
         <activity
             android:name=".view.login.SignActivity"
-            android:screenOrientation="portrait"
             android:exported="true">
         </activity>
         <activity
             android:name=".view.addApplet.CreateAppletActivity"
-            android:screenOrientation="portrait"
             android:theme="@style/Theme.SmsPipe" />
 
         <receiver

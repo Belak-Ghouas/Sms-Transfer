@@ -1,0 +1,7 @@
+<resources>
+    <!-- Google sample IDs: keep test ads enabled until production setup is complete. -->
+    <string name="admob_app_id" translatable="false">ca-app-pub-3940256099942544~3347511713</string>
+    <string name="admob_banner_ad_unit_id" translatable="false">ca-app-pub-3940256099942544/9214589741</string>
+    <string name="ad_privacy_options">Ad privacy options</string>
+    <string name="ad_privacy_error">Unable to update ad privacy choices. Please try again.</string>
+</resources>

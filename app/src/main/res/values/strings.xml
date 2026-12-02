@@ -68,12 +68,12 @@
 <p>This Privacy Policy applies to the <b>Sms Transfer</b> Android application (package name <b>com.sms.pipe</b>).<br>
 <b>App name:</b> Sms Transfer<br>
 <b>Developer name on Google Play:</b> Delak Apps<br>
-<b>Legal entity responsible for the app and for your data:</b> Ghouas Abdelhak, an individual developer based in France, publishing on Google Play under the developer name Delak Apps<br>
-<b>Contact:</b> sms.transfer.pipe@gmail.com or ghouas.abdelhak@gmail.com</p>
+<b>Developer responsible for the app and for your data:</b> Delak Apps<br>
+<b>Contact:</b> sms.transfer.pipe@gmail.com</p>
     
     <b>Cross device synchronization or transfer of SMS.</b>
     Sms Transfer is a free app that enables the user to sync texts (SMS) across multiple devices (such as between phone and laptop).
-    This SERVICE is provided by <b>Delak Apps (Ghouas Abdelhak)</b> at no cost and is intended for use as is.</p>
+    This SERVICE is provided by <b>Delak Apps</b> at no cost and is intended for use as is.</p>
 
 <p>This page is used to inform visitors regarding my policies with the data collection, use, and disclosure of Personal Information if anyone decided to use my Service.</p>
 <p>If you choose to use my Service, then you agree to the collection and use of information in relation to this policy.
@@ -85,15 +85,23 @@ which are accessible at <a href="https://sms-pipe-web.web.app/cgu">Sms Transfer 
 <p><b>Information Collection and Use</b></p>
 <p>For a better experience, while using our Service, I may require you to provide us with certain personally identifiable information,
 including but not limited to <b> SMS</b> , <b>Phone information</b> , <b>Email</b> , <b>first name</b>.
-The information that I request will be retained on your device and is not collected by me in any way.</p>
+This information is processed for the features described below. Advertising providers separately process the data described in the Advertising section.</p>
 <div>
 <p> The app use third–party services that may collect information used to identify you.</p>
 <p> Link to the privacy policy of third–party service providers used by the app </p>
 <ul>
     <li><a href=\"https://www.google.com/policies/privacy/\" target=\"_blank\" rel=\"noopener noreferrer\">Google Play Services</a></li>
+    <li><a href="https://policies.google.com/technologies/ads">Google AdMob</a></li>
 <li><a href=\"https://slack.com/intl/fr-fr/trust/privacy/privacy-policy\">Slack Services</a></li>
     </ul>
     </div>
+<p><strong>Advertising and privacy choices</strong></p>
+<p>This version includes banner advertising provided by Google AdMob and uses Google\'s User Messaging Platform (UMP) to manage applicable privacy choices.
+AdMob may collect and share IP addresses (which can be used to estimate general location), app and ad interactions, diagnostic information, and device identifiers, including the Android advertising ID and app set ID, for advertising, analytics, and fraud prevention. SDK data is encrypted in transit.</p>
+<p>We do not add SMS content, sender or recipient phone numbers, or your app account details to advertising requests.
+Before initializing ads, we check whether UMP permits ad requests. Where required, a consent message is displayed.
+When required by UMP, you can revisit your choices using the Ad privacy options button in Profile.
+You can also reset or delete your advertising ID in Android settings. Declining advertising consent does not disable SMS forwarding.</p>
 <p><strong>Requested permissions</strong></p>
 <ul>
 <li>
@@ -103,11 +111,12 @@ The information that I request will be retained on your device and is not collec
     <b> SEND_SMS</b> - To transfer your desired SMS to another phone device
 </li>
 <li>
-    <b> INTERNET</b> and <b>ACCESS_NETWORK_STATE</b> - To sign in to your account and to send your messages to Slack
+    <b> INTERNET</b> and <b>ACCESS_NETWORK_STATE</b> - To sign in to your account, send your messages to Slack, and load ads and privacy messages
 </li>
 <li>
     <b> POST_NOTIFICATIONS</b> - To show notifications on Android 13 and later
 </li>
+<li><b>com.google.android.gms.permission.AD_ID</b> - Declared by the advertising SDK to access the Android advertising ID when available</li>
 </ul>
 
 <p><strong>Information that you provide</strong></p>
@@ -143,7 +152,7 @@ After that, the data on SMS, the purpose of sending (e-mail, Slack channel, etc.
 
 <p><strong>Who has access to this data  </strong></p>
 <p>
-Only the main developer of the Sms Transfer application (Ghouas Abdelhak, Delak Apps), you can contact him at any time by e-mail ghouas.abdelhak@gmail.com
+The Sms Transfer application is provided by Delak Apps. You can contact us at any time by e-mail at sms.transfer.pipe@gmail.com.
 </p>
 
 <p><strong>Log Data</strong></p>
@@ -187,9 +196,9 @@ I have no control over and assume no responsibility for the content, privacy pol
 <p><strong>Changes to This Privacy Policy</strong></p>
 <p> I may update our Privacy Policy from time to time. Thus, you are advised to review this page periodically for any changes.
 I will notify you of any changes by posting the new Privacy Policy on this page.</p>
-<p>This policy is effective as of 2022-11-06 and was last updated on 2026-12-01.</p>
+<p>This policy is effective as of 2022-11-06 and was last updated on 2026-12-02.</p>
 <p><strong>Contact Us</strong></p>
-<p>If you have any questions or suggestions about the Sms Transfer Privacy Policy, do not hesitate to contact Delak Apps (Ghouas Abdelhak) at sms.transfer.pipe@gmail.com or ghouas.abdelhak@gmail.com.
+<p>If you have any questions or suggestions about the Sms Transfer Privacy Policy, do not hesitate to contact Delak Apps at sms.transfer.pipe@gmail.com.
 </html>]]>
     </string>
     <string name="transfer_to_slack">Transfer to Slack</string>

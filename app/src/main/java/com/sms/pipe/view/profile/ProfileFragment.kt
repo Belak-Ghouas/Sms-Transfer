@@ -1,6 +1,7 @@
 package com.sms.pipe.view.profile
 
 import androidx.appcompat.widget.SwitchCompat
+import androidx.core.view.isVisible
 import com.sms.pipe.data.models.UserModel
 import com.sms.pipe.databinding.FragmentProfileBinding
 import com.sms.pipe.di.profileModules
@@ -19,6 +20,9 @@ class ProfileFragment : BaseFragment<ProfileViewModel, FragmentProfileBinding>()
     override fun getViewBinding() = FragmentProfileBinding.inflate(layoutInflater)
 
     override fun initViews() {
+        binding.adPrivacyOptions.setOnClickListener {
+            mainActivity.showAdPrivacyOptions()
+        }
         binding.logoutCard.setOnClickListener {
             fragmentViewModel.logout()
         }
@@ -57,6 +61,12 @@ class ProfileFragment : BaseFragment<ProfileViewModel, FragmentProfileBinding>()
     }
 
     override fun initObservers() {
+        mainActivity.adPrivacyOptionsRequired.observe(viewLifecycleOwner) {
+            binding.adPrivacyOptions.isVisible = it
+        }
+        mainActivity.adPrivacyOptionsEnabled.observe(viewLifecycleOwner) {
+            binding.adPrivacyOptions.isEnabled = it
+        }
         fragmentViewModel.loggedOut.observe(viewLifecycleOwner) {
             mainActivity.logout()
         }
