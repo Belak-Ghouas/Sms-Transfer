@@ -1,7 +1,6 @@
 package com.sms.pipe.view.addApplet
 
-import android.text.Editable
-import android.text.TextWatcher
+import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
 import com.sms.pipe.R
@@ -23,24 +22,16 @@ class CreateDeviceFragment : BaseFragment<BaseFragmentViewModel, FragmentCreateD
     override val moduleList: List<Module> get() = listOf()
 
     override fun getViewBinding() = FragmentCreateDeviceBinding.inflate(layoutInflater)
+    override fun getViewModelClass() = BaseFragmentViewModel::class
 
     override fun initViews() {
         binding.validateBtn.setOnClickListener {
             createAppletViewModel.newApplet?.channelName = binding.receiver.text.toString()
             createAppletViewModel.storeApplet()
         }
-        val textWatcher = object : TextWatcher {
-            override fun beforeTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
-            }
-
-            override fun onTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
-            }
-
-            override fun afterTextChanged(p0: Editable?) {
-                calculateStateOfValidateButton()
-            }
+        binding.receiver.doAfterTextChanged {
+            calculateStateOfValidateButton()
         }
-        binding.receiver.addTextChangedListener(textWatcher)
 
     }
 

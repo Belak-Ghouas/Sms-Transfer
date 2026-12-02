@@ -1,13 +1,11 @@
 package com.sms.pipe.view.addApplet
 
-import android.content.Intent
 import android.widget.ArrayAdapter
 import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
 import com.sms.pipe.R
 import com.sms.pipe.data.models.ChannelModel
 import com.sms.pipe.databinding.FragmentCreateSlackBinding
-import com.sms.pipe.view.MainActivity
 import com.sms.pipe.view.base.BaseFragment
 import com.sms.pipe.view.base.BaseFragmentViewModel
 import com.sms.pipe.view.model.AppletType
@@ -30,6 +28,7 @@ class CreateSlackFragment : BaseFragment<BaseFragmentViewModel, FragmentCreateSl
     override val moduleList: List<Module> get() = listOf()
 
     override fun getViewBinding() = FragmentCreateSlackBinding.inflate(layoutInflater)
+    override fun getViewModelClass() = BaseFragmentViewModel::class
 
     override fun initViews() {
         binding.tvSlackChannel.setAdapter(channelAdapter)

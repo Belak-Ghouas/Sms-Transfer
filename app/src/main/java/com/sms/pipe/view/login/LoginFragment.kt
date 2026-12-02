@@ -25,6 +25,7 @@ class LoginFragment : BaseFragment<BaseFragmentViewModel, LoginFragmentBinding>(
     override val moduleList: List<Module> = listOf()
 
     override fun getViewBinding() = LoginFragmentBinding.inflate(layoutInflater)
+    override fun getViewModelClass() = BaseFragmentViewModel::class
 
     override fun initViews() {
         binding.loginBtn.setOnClickListener {

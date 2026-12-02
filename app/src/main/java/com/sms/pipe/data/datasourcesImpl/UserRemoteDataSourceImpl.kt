@@ -75,9 +75,6 @@ class UserRemoteDataSourceImpl(
     }
 
 
-    override suspend fun save(user: UserModel) {
-    }
-
     override suspend fun refreshData(token: String): Result<UserModel> {
         try {
             return if (phoneUtils.isNetworkOnline()) {
@@ -118,30 +115,4 @@ class UserRemoteDataSourceImpl(
             Result.Failure(errorCode = INTERNAL_ERROR, "Something goes wrong")
         }
     }
-    /*
-
-        override suspend fun refreshToken(refresh_token: String): Result<RefreshTokenResponse> {
-            try {
-                return if (phoneUtils.isNetworkOnline()) {
-                    val refreshTokenResponse = userApi.refreshToken(refresh_token)
-                    if (refreshTokenResponse.isSuccessful) {
-                        refreshTokenResponse.body()?.let {
-                            Result.Success(it)
-                        }?:run{
-                            Result.Failure(EMPTY_API_RESPONSE, "empty response")
-                        }
-
-                    } else {
-                        Result.Failure(refreshTokenResponse.code(), refreshTokenResponse.errorBody().toString())
-                    }
-                } else {
-
-                    Result.Failure(errorCode = NO_NETWORK, "no network")
-                }
-            }catch (exception:Exception){
-                return   Result.Failure(errorCode = NO_NETWORK, "no network")
-            }
-        }
-
-    */
 }

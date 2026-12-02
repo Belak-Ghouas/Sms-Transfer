@@ -18,6 +18,7 @@ class ProfileFragment : BaseFragment<ProfileViewModel, FragmentProfileBinding>()
     override val moduleList: List<Module> = listOf(profileModules)
 
     override fun getViewBinding() = FragmentProfileBinding.inflate(layoutInflater)
+    override fun getViewModelClass() = ProfileViewModel::class
 
     override fun initViews() {
         binding.adPrivacyOptions.setOnClickListener {

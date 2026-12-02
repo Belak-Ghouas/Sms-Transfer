@@ -10,6 +10,7 @@ class NotificationsFragment : BaseFragment<NotificationsViewModel, FragmentNotif
     override val moduleList: List<Module> = listOf(vmNotificationModules)
 
     override fun getViewBinding()= FragmentNotificationsBinding.inflate(layoutInflater)
+    override fun getViewModelClass() = NotificationsViewModel::class
 
     override fun initViews() {
     }

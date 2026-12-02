@@ -62,7 +62,7 @@
 
 
 
-    <string name="terms_and_conditions_content"><![CDATA[
+    <string name="terms_and_conditions_content" formatted="false"><![CDATA[
 <br>
 <br>
 <p>This Privacy Policy applies to the <b>Sms Transfer</b> Android application (package name <b>com.sms.pipe</b>).<br>

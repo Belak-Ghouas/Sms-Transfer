@@ -8,8 +8,7 @@ import com.sms.pipe.view.model.Step
 class GetOnBoardingStepsUseCase(private val dataStoreRepository: SecureDataStoreRepository) {
 
     operator fun invoke(): List<Step> {
-       return dataStoreRepository.getString(KEY_STEPS).ifEmpty {
-            return listOf()
-        }.deserialize()
+        val steps = dataStoreRepository.getString(KEY_STEPS)
+        return if (steps.isEmpty()) emptyList() else steps.deserialize()
     }
 }

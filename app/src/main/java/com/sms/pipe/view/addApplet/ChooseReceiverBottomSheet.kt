@@ -11,7 +11,6 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.sms.pipe.R
 import com.sms.pipe.databinding.BottomSheetChooseReceiverBinding
 import com.sms.pipe.utils.ARG_APPLET_TYPE
-import com.sms.pipe.utils.CircularRecyclerViewListener
 import com.sms.pipe.view.MainActivity
 import com.sms.pipe.view.MainActivityViewModel
 import com.sms.pipe.view.base.BaseBottomSheet
@@ -55,16 +54,10 @@ class ChooseReceiverBottomSheet : BaseBottomSheet() {
             layoutManager = linearLayoutManager
             setHasFixedSize(true)
             this.adapter = receiverAdapter
-            // to make scroll one element a time
-            //val snapHelper: SnapHelper = PagerSnapHelper()
-            // snapHelper.attachToRecyclerView(binding.recycler)
         }
         receiverAdapter.setData(data)
     }
 
-    override fun onResume() {
-        super.onResume()
-    }
     private fun onAppletTypeSelected(appletType: AppletType) {
         if (mActivity.isReceiveSMSGranted()) {
             when (appletType) {

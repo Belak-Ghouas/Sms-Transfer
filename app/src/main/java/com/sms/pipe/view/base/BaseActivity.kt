@@ -21,14 +21,9 @@ import com.sms.pipe.R
 import com.sms.pipe.data.models.LogoutEvent
 import com.sms.pipe.services.SMSReceiver
 import com.sms.pipe.utils.ARG_LOGOUT_UNAUTHORIZED
-import com.sms.pipe.utils.ifNotEmpty
 import com.sms.pipe.view.PERMISSION_REQUEST_CODE
 import com.sms.pipe.view.PermissionDialog
 import com.sms.pipe.view.login.SignActivity
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.cancelChildren
 import org.greenrobot.eventbus.Subscribe
 import org.greenrobot.eventbus.ThreadMode
 import org.koin.androidx.viewmodel.ext.android.getViewModel
@@ -39,8 +34,6 @@ import kotlin.reflect.KClass
 
 abstract class BaseActivity<VM : BaseActivityViewModel, B : ViewBinding> : AppCompatActivity() {
 
-    private val job = Job()
-    private val coroutineScope = CoroutineScope(Dispatchers.Main + job)
     protected lateinit var activityViewModel: VM
     lateinit var binding: B
     abstract val moduleList: List<Module>
@@ -92,18 +85,8 @@ abstract class BaseActivity<VM : BaseActivityViewModel, B : ViewBinding> : AppCo
     abstract fun getViewBinding(): B
 
     fun allPermissionsAreGranted(): List<String> {
-        val permissions = arrayOf(Manifest.permission.RECEIVE_SMS, Manifest.permission.SEND_SMS)
-        val listToAsk = arrayListOf<String>()
-        for (permission in permissions) {
-            if (ContextCompat.checkSelfPermission(
-                    this,
-                    permission
-                ) != PackageManager.PERMISSION_GRANTED
-            ) {
-                listToAsk.add(permission)
-            }
-        }
-        return listToAsk
+        return listOf(Manifest.permission.RECEIVE_SMS, Manifest.permission.SEND_SMS)
+            .filterNot { it.isGranted() }
     }
 
     fun isReceiverEnabled(): Boolean {
@@ -112,15 +95,6 @@ abstract class BaseActivity<VM : BaseActivityViewModel, B : ViewBinding> : AppCo
         val state = pm.getComponentEnabledSetting(componentName)
         return state == PackageManager.COMPONENT_ENABLED_STATE_ENABLED || state == PackageManager.COMPONENT_ENABLED_STATE_DEFAULT
     }
-
-    /**
-     * cancel all children coroutines of the job
-     */
-    override fun onDestroy() {
-        super.onDestroy()
-        coroutineScope.coroutineContext.cancelChildren()
-    }
-
 
     fun disableService(clazz: Class<*>) {
         val pm: PackageManager = packageManager
@@ -200,23 +174,14 @@ abstract class BaseActivity<VM : BaseActivityViewModel, B : ViewBinding> : AppCo
         permissions: Array<String>, grantResults: IntArray
     ) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        when (requestCode) {
-            PERMISSION_REQUEST_CODE -> {
-                // If request is cancelled, the result arrays are empty.
-                if ((grantResults.isNotEmpty() &&
-                            grantResults[0] == PackageManager.PERMISSION_GRANTED)
-                ) {
-                    // Permission is granted. Continue the action or workflow
-                    // in your app.
-                } else {
-                    showSnackBarPermission()
-                }
-            }
-
-            else -> {
-                // Ignore all other requests.
-            }
+        if (requestCode == PERMISSION_REQUEST_CODE &&
+            (grantResults.isEmpty() || grantResults[0] != PackageManager.PERMISSION_GRANTED)) {
+            onPermissionDenied()
         }
+    }
+
+    protected open fun onPermissionDenied() {
+        showSnackBarPermission()
     }
 
     private fun showSnackBarPermission() {
@@ -255,11 +220,8 @@ abstract class BaseActivity<VM : BaseActivityViewModel, B : ViewBinding> : AppCo
     open fun logout() {
         Log.e(this.javaClass.toString(), "Logout called ")
         val intent = Intent(this, SignActivity::class.java)
-        logoutReason.ifNotEmpty {
-            Bundle().apply {
-                this.putBoolean(ARG_LOGOUT_UNAUTHORIZED, true)
-                intent.putExtras(this)
-            }
+        if (logoutReason.isNotEmpty()) {
+            intent.putExtra(ARG_LOGOUT_UNAUTHORIZED, true)
         }
         logoutReason = ""
         intent.flags =

@@ -21,12 +21,9 @@ class UserRepositoryImpl(
     private val scope = CoroutineScope(Job() + Dispatchers.IO)
 
     override suspend fun login(email: String, password: String): Result<UserModel> {
-        userRemoteDataSource.login(email, password).apply {
-            this.doIfSuccess {
-                saveUserOnLocal(it)
-            }
-            return this
-        }
+        val result = userRemoteDataSource.login(email, password)
+        result.doIfSuccess { saveUserOnLocal(it) }
+        return result
     }
 
     override suspend fun signUp(email: String, username: String, password: String) =
@@ -68,14 +65,4 @@ class UserRepositoryImpl(
     }
 
 
-    /*override suspend fun refreshToken(token: String): Result<RefreshTokenResponse> {
-        secureDataStore.getString(KEY_REFRESH_TOKEN).let {
-            val result = userRemoteDataSource.refreshToken(token)
-            result.doIfSuccess {
-                it.access_token?.let { it1 -> secureDataStore.store(KEY_TOKEN, it1) }
-                it.refresh_token?.let { it1 -> secureDataStore.store(KEY_REFRESH_TOKEN, it1) }
-            }
-            return result
-        }
-    }*/
 }

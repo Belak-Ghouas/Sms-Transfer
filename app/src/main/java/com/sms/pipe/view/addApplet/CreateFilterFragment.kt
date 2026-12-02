@@ -1,11 +1,7 @@
 package com.sms.pipe.view.addApplet
 
-import android.os.Bundle
-import android.text.Editable
-import android.text.TextWatcher
-import android.view.LayoutInflater
 import android.view.View
-import android.view.ViewGroup
+import androidx.core.widget.addTextChangedListener
 import androidx.navigation.fragment.findNavController
 import com.sms.pipe.R
 import com.sms.pipe.databinding.FragmentCreateFilterBinding
@@ -34,20 +30,12 @@ class CreateFilterFragment : BaseFragment<CreateFilterViewModel, FragmentCreateF
         get() = listOf(vmCreateFilterModules)
 
     override fun getViewBinding() = FragmentCreateFilterBinding.inflate(layoutInflater)
+    override fun getViewModelClass() = CreateFilterViewModel::class
 
     private val argAppletType: AppletType by lazy {
         enumValueOf(
             arguments?.getString(ARG_APPLET_TYPE) ?: AppletType.UNKNOWN.name
         )
-    }
-
-    override fun onCreateView(
-        inflater: LayoutInflater,
-        container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View {
-        binding = FragmentCreateFilterBinding.inflate(requireActivity().layoutInflater)
-        return binding.root
     }
 
     override fun initObservers() {
@@ -79,21 +67,12 @@ class CreateFilterFragment : BaseFragment<CreateFilterViewModel, FragmentCreateF
                 binding.senderSmsContent.text?.clear()
             }
         }
-        val textWatcher = object : TextWatcher {
-            override fun beforeTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
-            }
-
-            override fun onTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
-                binding.senderNumberInput.error=""
-            }
-
-            override fun afterTextChanged(p0: Editable?) {
-                calculateStateOfValidateButton()
-            }
+        listOf(binding.senderSmsContent, binding.senderPhoneNumber).forEach { input ->
+            input.addTextChangedListener(
+                onTextChanged = { _, _, _, _ -> binding.senderNumberInput.error = "" },
+                afterTextChanged = { calculateStateOfValidateButton() }
+            )
         }
-
-        binding.senderSmsContent.addTextChangedListener(textWatcher)
-        binding.senderPhoneNumber.addTextChangedListener(textWatcher)
     }
 
     private fun createApplet() {
@@ -118,11 +97,7 @@ class CreateFilterFragment : BaseFragment<CreateFilterViewModel, FragmentCreateF
                 myAppletFilter.add(filter)
             }
         }
-        val appletName = binding.appletName.text?.toString()?.let {
-            it.ifEmpty { "Default" }
-        } ?: run {
-            "Default"
-        }
+        val appletName = binding.appletName.text?.toString().orEmpty().ifEmpty { "Default" }
         val sdf = SimpleDateFormat("dd/M/yyyy HH:mm:ss", Locale.getDefault())
         val currentDate = sdf.format(Date())
 

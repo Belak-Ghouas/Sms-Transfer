@@ -8,7 +8,6 @@ import com.sms.pipe.utils.ErrorCodes
 import com.sms.pipe.view.base.BaseFragment
 import com.sms.pipe.view.base.BaseFragmentViewModel
 import org.koin.core.module.Module
-import java.util.regex.Pattern
 
 class SignUpFragment:BaseFragment<BaseFragmentViewModel,SignUpFragmentBinding>() {
     override val moduleList: List<Module>
@@ -17,6 +16,7 @@ class SignUpFragment:BaseFragment<BaseFragmentViewModel,SignUpFragmentBinding>()
     private val loginViewModel  :LoginActivityViewModel by activityViewModels()
 
     override fun getViewBinding()= SignUpFragmentBinding.inflate(layoutInflater)
+    override fun getViewModelClass() = BaseFragmentViewModel::class
 
     override fun initViews() {
         binding.loginBtn.setOnClickListener{

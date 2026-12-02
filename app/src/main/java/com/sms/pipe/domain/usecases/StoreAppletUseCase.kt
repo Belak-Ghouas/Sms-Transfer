@@ -12,12 +12,11 @@ class StoreAppletUseCase(
 ) {
 
     suspend operator fun invoke(applet: AppletUi): Boolean {
-        appletRepository.storeApplet(applet).let {
-            if (it) {
-                updateSteps()
-            }
-            return it
+        val stored = appletRepository.storeApplet(applet)
+        if (stored) {
+            updateSteps()
         }
+        return stored
     }
 
 

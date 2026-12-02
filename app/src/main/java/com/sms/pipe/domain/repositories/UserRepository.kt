@@ -22,5 +22,4 @@ interface UserRepository {
 
     suspend fun deleteAccount(token: String): Result<Unit>
 
-    //suspend fun refreshToken(token: String) :Result<RefreshTokenResponse>
 }

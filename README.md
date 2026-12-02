@@ -2,6 +2,19 @@
 a way to redirect messages from phone to external api
 available on android play store [Sms Transfer pipe](https://play.google.com/store/apps/details?id=com.sms.pipe)
 
+## Keeping the code simple
+
+- Keep existing data, domain, and UI boundaries; do not add layers for one-line
+  operations or introduce generic frameworks for individual screens.
+- Fragments declare their ViewModel class explicitly, like activities. Avoid
+  reflective generic-type discovery and unchecked casts.
+- Koin owns the API client's singleton lifetime; the API factory does not need a
+  second global cache.
+- Use AndroidX text-listener helpers and lifecycle scopes instead of unused
+  custom listeners or scopes. Keep application/background work separate.
+- Keep consent and asynchronous-request guards: they prevent duplicate ads and
+  stale requests after privacy changes, rather than adding optional complexity.
+
 ## AdMob development and release
 
 The main activity displays an adaptive banner above bottom navigation, separated

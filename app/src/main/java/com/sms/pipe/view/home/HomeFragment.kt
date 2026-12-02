@@ -1,7 +1,6 @@
 package com.sms.pipe.view.home
 
 import android.os.Bundle
-import android.util.DisplayMetrics
 import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -42,6 +41,7 @@ class HomeFragment : BaseFragment<HomeViewModel, FragmentHomeBinding>() {
     }
 
     override fun getViewBinding() = FragmentHomeBinding.inflate(layoutInflater)
+    override fun getViewModelClass() = HomeViewModel::class
 
     override fun onResume() {
         super.onResume()
@@ -72,7 +72,4 @@ class HomeFragment : BaseFragment<HomeViewModel, FragmentHomeBinding>() {
         navController.navigate(R.id.action_navigation_home_to_bottomSheetDeleteApplet,args)
     }
 
-    private fun Int.dpToPx(): Float {
-        return this * (requireContext().resources.displayMetrics.densityDpi.toFloat() / DisplayMetrics.DENSITY_DEFAULT)
-    }
 }

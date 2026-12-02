@@ -9,15 +9,11 @@ object GsonHelper {
     @PublishedApi internal
     val gson = Gson()
 
-    /**
-     *
-     */
-
-    fun <I> I.toJson(): String {
+    fun Any?.toJson(): String {
         return gson.toJson(this)
     }
 
-    inline fun < reified O> String.deserialize():O{
+    inline fun <reified O> String.deserialize(): O {
         return gson.fromJson(this, object : TypeToken<O>() {}.type)
     }
 }

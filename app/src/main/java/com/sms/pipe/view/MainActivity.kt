@@ -1,7 +1,6 @@
 package com.sms.pipe.view
 
 import android.content.Intent
-import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Bundle
 import android.provider.Settings
@@ -18,7 +17,6 @@ import androidx.core.content.ContextCompat
 import androidx.core.view.forEach
 import androidx.navigation.findNavController
 import androidx.navigation.ui.setupWithNavController
-import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.play.core.review.ReviewManagerFactory
 import com.google.android.gms.ads.AdListener
 import com.google.android.gms.ads.AdRequest
@@ -74,8 +72,7 @@ class MainActivity : BaseActivity<MainActivityViewModel, ActivityMainBinding>() 
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val navView: BottomNavigationView = binding.navView
-        navView.setupWithNavController(navController)
+        binding.navView.setupWithNavController(navController)
         activityViewModel.getApplet()
         activityViewModel.refresh()
         showPrivacyPolicy()
@@ -100,20 +97,22 @@ class MainActivity : BaseActivity<MainActivityViewModel, ActivityMainBinding>() 
                     if (error != null) {
                         Log.w("AdMob", "Consent form failed (${error.errorCode}): ${error.message}")
                     }
-                    updateAdPrivacyOptions()
-                    startAdsIfAllowed()
-                    checkReviews()
+                    completeAdConsent()
                 }
             },
             { error ->
                 if (!isFinishing && !isDestroyed) {
                     Log.w("AdMob", "Consent update failed (${error.errorCode}): ${error.message}")
-                    updateAdPrivacyOptions()
-                    startAdsIfAllowed()
-                    checkReviews()
+                    completeAdConsent()
                 }
             }
         )
+    }
+
+    private fun completeAdConsent() {
+        updateAdPrivacyOptions()
+        startAdsIfAllowed()
+        checkReviews()
     }
 
     private fun updateAdPrivacyOptions() {
@@ -260,8 +259,6 @@ class MainActivity : BaseActivity<MainActivityViewModel, ActivityMainBinding>() 
             }
         }
         binding.swiperefresh.setOnRefreshListener {
-            // This method performs the actual data-refresh operation.
-            // The method calls setRefreshing(false) when it's finished.
             activityViewModel.refresh()
         }
     }
@@ -292,26 +289,24 @@ class MainActivity : BaseActivity<MainActivityViewModel, ActivityMainBinding>() 
         val request = manager.requestReviewFlow()
         request.addOnCompleteListener { task ->
             if (task.isSuccessful) {
-                // We got the ReviewInfo object
                 val reviewInfo = task.result ?: return@addOnCompleteListener
                 val flow = manager.launchReviewFlow(this, reviewInfo)
                 flow.addOnFailureListener {
-                    val intent = Intent(Intent.ACTION_VIEW, PLAY_STORE_BASE_URL.toUri()).apply {
-                        flags = Intent.FLAG_ACTIVITY_NEW_TASK
-                    }
-                    this.startActivity(intent)
+                    openPlayStore()
                 }
                 flow.addOnSuccessListener {
                     activityViewModel.onReviewSuccess()
                 }
             } else {
-                // There was some problem, log or handle the error code.
-                val intent = Intent(Intent.ACTION_VIEW, PLAY_STORE_BASE_URL.toUri()).apply {
-                    flags = Intent.FLAG_ACTIVITY_NEW_TASK
-                }
-                this.startActivity(intent)
+                openPlayStore()
             }
         }
+    }
+
+    private fun openPlayStore() {
+        startActivity(Intent(Intent.ACTION_VIEW, PLAY_STORE_BASE_URL.toUri()).apply {
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK
+        })
     }
 
     private fun createNewApplet() {
@@ -320,45 +315,18 @@ class MainActivity : BaseActivity<MainActivityViewModel, ActivityMainBinding>() 
 
 
     private fun askPermission() {
-        allPermissionsAreGranted().apply {
-            if (this.isNotEmpty()) {
-                ActivityCompat.requestPermissions(
-                    this@MainActivity,
-                    this.toTypedArray(),
-                    PERMISSION_REQUEST_CODE
-                )
-            }
+        val permissions = allPermissionsAreGranted()
+        if (permissions.isNotEmpty()) {
+            ActivityCompat.requestPermissions(this, permissions.toTypedArray(), PERMISSION_REQUEST_CODE)
         }
     }
 
-    override fun onRequestPermissionsResult(
-        requestCode: Int,
-        permissions: Array<String>, grantResults: IntArray
-    ) {
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        when (requestCode) {
-            PERMISSION_REQUEST_CODE -> {
-                // If request is cancelled, the result arrays are empty.
-                if ((grantResults.isNotEmpty() &&
-                            grantResults[0] == PackageManager.PERMISSION_GRANTED)
-                ) {
-                    // Permission is granted. Continue the action or workflow
-                    // in your app.
-                } else {
-
-                    showIndefiniteSnackBar(
-                        "We don't guarantee that the application will be functional without access to Received SMS",
-                        "Ok"
-                    )
-                    isFirstTime = false
-                }
-                return
-            }
-
-            else -> {
-                // Ignore all other requests.
-            }
-        }
+    override fun onPermissionDenied() {
+        showIndefiniteSnackBar(
+            "We don't guarantee that the application will be functional without access to Received SMS",
+            "Ok"
+        )
+        isFirstTime = false
     }
 
     fun askUserPermissionWithDialog() {
