@@ -123,7 +123,7 @@ class CreateFilterFragment : BaseFragment<CreateFilterViewModel, FragmentCreateF
         } ?: run {
             "Default"
         }
-        val sdf = SimpleDateFormat("dd/M/yyyy hh:mm:ss", Locale.getDefault())
+        val sdf = SimpleDateFormat("dd/M/yyyy HH:mm:ss", Locale.getDefault())
         val currentDate = sdf.format(Date())
 
         val myApplet = AppletUi(

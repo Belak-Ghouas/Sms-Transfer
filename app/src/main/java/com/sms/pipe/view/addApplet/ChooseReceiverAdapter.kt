@@ -32,11 +32,11 @@ class ChooseReceiverAdapter(private val onClick: Visitor? = null) :
     }
 
     override fun onBindViewHolder(holder: ChooseReceiverVH, position: Int) {
-        holder.bind(data[position % data.size])
+        holder.bind(data[position])
     }
 
     override fun getItemCount(): Int {
-        return data.size * 2
+        return data.size
     }
 
 

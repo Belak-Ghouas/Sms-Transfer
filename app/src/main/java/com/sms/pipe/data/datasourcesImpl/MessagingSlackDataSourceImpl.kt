@@ -13,9 +13,16 @@ import com.sms.pipe.data.datasources.MessagingSlackDataSource
 import com.sms.pipe.data.models.ChannelModel
 import com.sms.pipe.domain.models.PacketSlack
 import com.sms.pipe.utils.ErrorCodes.MESSAGING_API_CALL_FAILED
+import com.sms.pipe.utils.ErrorCodes.MESSAGING_TEMPORARY_FAILURE
 import com.sms.pipe.utils.MessagingIsNotInitializedException
 import com.sms.pipe.utils.Result
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.runInterruptible
 import java.io.IOException
+
+private const val SLACK_ERROR_RATE_LIMITED = "ratelimited"
+private const val HTTP_TOO_MANY_REQUESTS = 429
+private const val HTTP_SERVER_ERROR = 500
 
 
 class MessagingSlackDataSourceImpl : MessagingSlackDataSource {
@@ -28,17 +35,36 @@ class MessagingSlackDataSourceImpl : MessagingSlackDataSource {
     }
 
 
-    override suspend fun sendMessage(packetSlack: PacketSlack) {
+    override suspend fun sendMessage(packetSlack: PacketSlack): Result<Unit> {
         val client = Slack.getInstance().methods(packetSlack.token)
         val request = ChatPostMessageRequest.builder()
             .channel(packetSlack.to)
             .text(packetSlack.content)
             .build()
-        try {
-            val response: ChatPostMessageResponse? = client.chatPostMessage(request)
-            Log.d("PostMessage Response", response.toString())
-        } catch (exception: Exception) {
+        return try {
+            // Interruptible so that a caller's timeout can actually stop a hanging network call.
+            val response: ChatPostMessageResponse =
+                runInterruptible(Dispatchers.IO) { client.chatPostMessage(request) }
+            when {
+                response.isOk -> Result.Success(Unit)
+                response.error == SLACK_ERROR_RATE_LIMITED ->
+                    Result.Failure(MESSAGING_TEMPORARY_FAILURE, response.error)
+                else -> {
+                    Log.e("MessagingDataSource", "Slack refused the message: ${response.error}")
+                    Result.Failure(MESSAGING_API_CALL_FAILED, response.error)
+                }
+            }
+        } catch (exception: IOException) {
             Log.e("MessagingDataSource", exception.toString())
+            Result.Failure(MESSAGING_TEMPORARY_FAILURE, exception.message)
+        } catch (exception: SlackApiException) {
+            Log.e("MessagingDataSource", exception.toString())
+            val status = exception.response?.code
+            val temporary = status == HTTP_TOO_MANY_REQUESTS || (status != null && status >= HTTP_SERVER_ERROR)
+            Result.Failure(
+                if (temporary) MESSAGING_TEMPORARY_FAILURE else MESSAGING_API_CALL_FAILED,
+                exception.message
+            )
         }
     }
 
@@ -52,6 +78,7 @@ class MessagingSlackDataSourceImpl : MessagingSlackDataSource {
                 val listResponse = methodsClient.conversationsList(builder.build())
                 if (!listResponse.isOk) {
                    Log.e("API call failed: " , listResponse.error.toString())
+                   return Result.Failure(MESSAGING_API_CALL_FAILED, listResponse.error)
                 }
 
                 val channels: List<Conversation> = listResponse.channels

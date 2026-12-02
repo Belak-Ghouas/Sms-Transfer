@@ -23,19 +23,28 @@ class SMSReceiver : BroadcastReceiver() {
     private val onSmsReceivedUseCase : OnSMSReceivedUseCase by inject(OnSMSReceivedUseCase::class.java)
 
     override fun onReceive(context: Context?, intent: Intent?) {
+        Log.d(tag,"On SMS received")
+        if (context == null || intent == null) {
+            Log.e(tag, "the context or the intent is null")
+            return
+        }
+        if (intent.action != Telephony.Sms.Intents.SMS_RECEIVED_ACTION) return
+
+        // Keeps the process alive until the forwarding below has finished; without it Android
+        // may stop the app as soon as onReceive returns, before the message is sent.
+        val pendingResult = goAsync()
+        val appContext = context.applicationContext
         CoroutineScope(Dispatchers.IO).launch {
-            Log.d(tag,"On SMS received")
-            intent?.let {
-                if (intent.action == Telephony.Sms.Intents.SMS_RECEIVED_ACTION) {
-                    extractMessage(intent).doIfSuccess { message ->
-                        Log.e("SMSReceiver", it.toString())
-                        CoroutineScope(Dispatchers.IO).launch {
-                            onSmsReceivedUseCase(message)
-                        }
+            try {
+                extractMessage(intent).doIfSuccess { message ->
+                    onSmsReceivedUseCase(message).forEach { unsent ->
+                        SendMessageWorker.enqueue(appContext, unsent)
                     }
                 }
-            } ?: kotlin.run {
-                Log.e(tag, "the intent is null")
+            } catch (exception: Exception) {
+                Log.e(tag, "failed to forward the received SMS", exception)
+            } finally {
+                pendingResult.finish()
             }
         }
     }

@@ -27,7 +27,9 @@ class SignActivity : BaseActivity<LoginActivityViewModel, LoginActivityBinding>(
 
     private lateinit var pagerAdapter: ViewPagerFragmentAdapter
 
-    private val listOfTitles = listOf("Login", "Sign Up")
+    private val listOfTitles by lazy {
+        listOf(getString(R.string.action_login), getString(R.string.action_sign_up))
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -49,8 +51,8 @@ class SignActivity : BaseActivity<LoginActivityViewModel, LoginActivityBinding>(
 
     override fun initViews() {
         pagerAdapter = ViewPagerFragmentAdapter(this)
-        pagerAdapter.addFragment(LoginFragment(),0)
-        pagerAdapter.addFragment(SignUpFragment(),1)
+        pagerAdapter.addFragment { LoginFragment() }
+        pagerAdapter.addFragment { SignUpFragment() }
 
         // set Orientation in your ViewPager2
         binding.pager.orientation = ViewPager2.ORIENTATION_HORIZONTAL

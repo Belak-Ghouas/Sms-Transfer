@@ -1,57 +1,71 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-   <style name="Theme.SmsPipe" parent="Theme.MaterialComponents.Light.DarkActionBar">
-       <item name="colorPrimary">@color/colorPrimary</item>
-       <item name="colorPrimaryVariant">@color/colorPrimaryVariant</item>
-       <item name="colorOnPrimary">@color/colorOnPrimary</item>
-       <!-- Secondary brand color. -->
-       <item name="colorSecondary">@color/colorSecondary</item>
-       <item name="colorSecondaryVariant">@color/colorSecondaryVariant</item>
-       <item name="colorOnSecondary">@color/colorOnSecondary</item>
 
-       <!-- Status bar color. -->
-       <item name="windowNoTitle">true</item>
-       <item name="windowActionBar">true</item>
-       <item name="android:statusBarColor">@color/bar_status_color</item>
-       <item name="android:windowLightStatusBar">true</item>
+    <style name="Theme.SmsPipe" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/app_primary</item>
+        <item name="colorOnPrimary">@color/app_on_primary</item>
+        <item name="colorPrimaryContainer">@color/app_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/app_on_primary_container</item>
+        <item name="colorSecondary">@color/app_secondary</item>
+        <item name="colorOnSecondary">@color/app_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/app_primary_container</item>
+        <item name="colorOnSecondaryContainer">@color/app_on_primary_container</item>
+        <item name="colorTertiary">@color/app_primary</item>
+        <item name="colorOnTertiary">@color/app_on_primary</item>
+        <item name="colorTertiaryContainer">@color/app_primary_container</item>
+        <item name="colorOnTertiaryContainer">@color/app_on_primary_container</item>
+        <item name="colorError">@color/app_error</item>
+        <item name="colorOnError">@color/app_on_error</item>
+        <item name="colorErrorContainer">@color/app_error_container</item>
+        <item name="colorOnErrorContainer">@color/app_on_error_container</item>
+        <item name="android:colorBackground">@color/app_background</item>
+        <item name="colorOnBackground">@color/app_on_surface</item>
+        <item name="colorSurface">@color/app_surface</item>
+        <item name="colorOnSurface">@color/app_on_surface</item>
+        <item name="colorSurfaceVariant">@color/app_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/app_on_surface_variant</item>
+        <item name="colorOutline">@color/app_outline_strong</item>
 
+        <!-- The app draws behind the system bars; BaseActivity pads the content. -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@color/nav_bar_color</item>
+        <item name="android:windowLightStatusBar">@bool/light_system_bars</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">@bool/light_system_bars</item>
+
+        <item name="materialCardViewStyle">@style/Widget.App.Card</item>
+        <item name="bottomSheetDialogTheme">@style/AppBottomSheetDialogTheme</item>
+        <item name="dialogTheme">@style/ThemeOverlay.App.Dialog</item>
+        <item name="android:dialogTheme">@style/ThemeOverlay.App.Dialog</item>
     </style>
 
-
-
-
-    <style name="Theme.Launcher" parent="Theme.MaterialComponents.Light.DarkActionBar">
-        <item name="android:windowBackground">@drawable/pipe_splash</item>
-        <item name="windowNoTitle">true</item>
-        <item name="windowActionBar">false</item>
+    <style name="ThemeOverlay.App.Dialog" parent="ThemeOverlay.Material3.Dialog">
+        <item name="android:windowBackground">@drawable/dialog_background</item>
     </style>
 
-
-
-    <style name="ShapeAppearanceOverlay.App.CornerSize50Percent" parent="">
-        <item name="cornerSize">50%</item>
+    <style name="Theme.Launcher" parent="Theme.SmsPipe">
+        <item name="android:windowBackground">@drawable/splash_background</item>
     </style>
 
-
-    <style name="MyBase.Toolbar.Light" parent="Base.ThemeOverlay.AppCompat.ActionBar">
-        <item name="android:textColorPrimary">@color/toolbar_title_color</item>
-        <item name="colorControlNormal">@color/toolbar_title_color</item>
-        <item name="titleTextAppearance">@style/MyBase.Toolbar.Light.Title</item>
-        <item name="actionMenuTextColor">@color/toolbar_title_color</item>
-    </style>
-    <style name="MyBase.Toolbar.Light.Title" parent="TextAppearance.Widget.AppCompat.Toolbar.Title">
-        <!--Any text styling can be done here-->
-        <item name="android:textStyle">normal</item>
-        <item name="android:textAllCaps">true</item>
-        <item name="android:fontFamily" tools:ignore="NewApi">sans-serif-light</item>
+    <style name="Widget.App.Card" parent="Widget.Material3.CardView.Outlined">
+        <item name="cardBackgroundColor">?attr/colorSurface</item>
+        <item name="strokeColor">@color/app_outline</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.App.Card</item>
     </style>
 
-
-    <style name="AppBottomSheetDialogTheme" parent="Theme.Design.Light.BottomSheetDialog">
-        <item name="bottomSheetStyle">@style/bottom_sheet_custom</item>
+    <style name="ShapeAppearance.App.Card" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">16dp</item>
     </style>
 
-    <style name="bottom_sheet_custom" parent="Widget.Design.BottomSheet.Modal">
+    <style name="AppBottomSheetDialogTheme" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/Widget.App.BottomSheet</item>
+        <item name="android:navigationBarColor">@color/sheet_nav_bar_color</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">@bool/light_system_bars</item>
+    </style>
+
+    <!-- The Design parent has no shape theming, so the explicit background below is kept and the
+         top corners stay rounded when the sheet is expanded. BaseBottomSheet pads the content
+         above the navigation bar. -->
+    <style name="Widget.App.BottomSheet" parent="Widget.Design.BottomSheet.Modal">
         <item name="android:background">@drawable/bottom_sheet_rounded</item>
     </style>
 </resources>

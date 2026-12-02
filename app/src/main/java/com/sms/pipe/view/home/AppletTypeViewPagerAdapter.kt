@@ -62,24 +62,18 @@ class AppletTypeViewPagerAdapter(private val onClick: Visitor? = null) :
                     binding.title.text = binding.root.context.getString(R.string.transfer_to_slack)
                     binding.description.text =
                         binding.root.context.getString(R.string.applet_type_slack_description)
-                    binding.container.background =
-                        ContextCompat.getDrawable(binding.root.context, R.drawable.gradient_slack)
                 }
                 AppletType.MAIL -> {
                     binding.icon.setImageResource(R.drawable.ic_mail_64)
                     binding.title.text = binding.root.context.getString(R.string.transfer_to_mail)
                     binding.description.text =
                         binding.root.context.getString(R.string.applet_type_email_description)
-                    binding.container.background =
-                        ContextCompat.getDrawable(binding.root.context, R.drawable.gradient_mail)
                 }
                 AppletType.DEVICE -> {
                     binding.icon.setImageResource(R.drawable.ic_mobile_64)
                     binding.title.text = binding.root.context.getString(R.string.transfer_to_device)
                     binding.description.text =
                         binding.root.context.getString(R.string.applet_type_device_description)
-                    binding.container.background =
-                        ContextCompat.getDrawable(binding.root.context, R.drawable.gradient_device)
                 }
 
                 else -> {

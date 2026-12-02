@@ -32,6 +32,9 @@ const val PERMISSION_REQUEST_CODE = 99
 class MainActivity : BaseActivity<MainActivityViewModel, ActivityMainBinding>() {
 
     var needRefresh = false
+
+    // The bottom navigation bar keeps itself above the system navigation bar.
+    override val padsBottomInset = false
     private var isFirstTime = true
 
     override fun getViewModelClass() = MainActivityViewModel::class

@@ -4,25 +4,21 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/bottomSheetBiometric"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    app:layout_behavior="com.google.android.material.bottomsheet.BottomSheetBehavior">
+    android:layout_height="match_parent">
 
     <TextView
         android:id="@+id/screen_title"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="12dp"
-        android:layout_marginTop="20dp"
-        android:layout_marginEnd="12dp"
-        android:text="Create applet 2/2"
-        android:textAppearance="?attr/textAppearanceHeadline6"
-        android:textSize="26sp"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="16dp"
+        android:text="@string/create_applet_step_2"
+        android:textAppearance="@style/TextAppearance.App.ScreenTitle"
         android:maxLines="1"
         android:ellipsize="end"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        tools:ignore="HardcodedText" />
+        app:layout_constraintTop_toTopOf="parent" />
 
     <!-- Scrollable content so keyboard does not obscure the input -->
     <androidx.core.widget.NestedScrollView
@@ -43,9 +39,8 @@
                 android:id="@+id/description"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:textAppearance="?attr/textAppearanceBody1"
-                android:textColor="@color/black"
-                android:layout_marginHorizontal="12dp"
+                android:textAppearance="@style/TextAppearance.App.Body"
+                android:layout_marginHorizontal="20dp"
                 android:layout_marginTop="24dp"
                 android:maxLines="4"
                 android:ellipsize="end"
@@ -56,16 +51,16 @@
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/phone"
-                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginHorizontal="12dp"
+                android:layout_marginHorizontal="20dp"
                 android:layout_marginTop="16dp"
                 android:layout_marginBottom="16dp"
                 android:animateLayoutChanges="true"
                 android:focusableInTouchMode="true"
                 android:hint="@string/phone_number_title"
-                android:inputType="number"
+                app:startIconDrawable="@drawable/ic_phone"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/description">
@@ -74,10 +69,8 @@
                     android:id="@+id/receiver"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:drawableStart="@drawable/ic_phone"
-                    android:drawablePadding="10dp"
                     android:imeOptions="actionDone"
-                    android:inputType="number" />
+                    android:inputType="phone" />
             </com.google.android.material.textfield.TextInputLayout>
 
         </androidx.constraintlayout.widget.ConstraintLayout>
@@ -89,13 +82,11 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
-        android:layout_marginHorizontal="16dp"
-        android:layout_marginBottom="25dp"
-        android:background="@drawable/rounded_corner"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginBottom="20dp"
         android:enabled="false"
-        android:text="Continue"
-        android:textAllCaps="false"
-        android:textColor="@android:color/white"
+        android:minHeight="52dp"
+        android:text="@string/action_continue"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />

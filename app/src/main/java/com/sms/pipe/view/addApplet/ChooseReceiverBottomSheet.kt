@@ -55,9 +55,6 @@ class ChooseReceiverBottomSheet : BaseBottomSheet() {
             layoutManager = linearLayoutManager
             setHasFixedSize(true)
             this.adapter = receiverAdapter
-            //make infinite circular recycler view
-            val listener = CircularRecyclerViewListener(data.size)
-            this.addOnScrollListener(listener)
             // to make scroll one element a time
             //val snapHelper: SnapHelper = PagerSnapHelper()
             // snapHelper.attachToRecyclerView(binding.recycler)

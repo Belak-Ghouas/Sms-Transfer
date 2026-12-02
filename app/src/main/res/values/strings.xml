@@ -6,20 +6,20 @@
     <string name="login_screen_name">Login</string>
     <string name="title_activity_main">MainActivity</string>
     <string name="fragment_title_home">Home</string>
-    <string name="fragment_title_add">create</string>
+    <string name="fragment_title_add">Create</string>
     <string name="fragment_title_notifications">Notifications</string>
     <string name="fragment_title_profile">Profile</string>
-    <string name="user_profile_title">Profile Management</string>
+    <string name="user_profile_title">Profile</string>
     <string name="user_profile_email">Email</string>
     <string name="user_profile_username">Username</string>
     <string name="user_profile_notifications">Notifications</string>
-    <string name="user_profile_applets">Service State</string>
+    <string name="user_profile_applets">Forwarding service</string>
     <string name="user_profile_sign_out">Sign out</string>
-    <string name="user_profile_delete_account">delete account</string>
-    <string name="phone_number_title">phone number</string>
+    <string name="user_profile_delete_account">Delete account</string>
+    <string name="phone_number_title">Phone number</string>
     <string name="content_of_the_sms">Filter on Content</string>
     <string name="by_sender_title">Filter on Sender</string>
-    <string name="sms_content_hint">sms content</string>
+    <string name="sms_content_hint">SMS content</string>
     <string name="applet_name_hint">Applet name</string>
     <string name="phone_number_filter_description">Phone number of the sender, every time an sms received with phone number , the filter will be triggered</string>
     <string name="sms_content_description">Each time an sms received contains the text entered below the filter will be triggered</string>
@@ -28,12 +28,20 @@
     <string name="post_to_email_description"> This step is required to select your preferable Email contact to post you automatic message, you can also personalize the content of this message. </string>
     <string name="selected_channel">You selected the channel : <b><i> %1$s </i></b> all dedicated filter will send messages on this slack channel  </string>
     <string name="profile_service_description">Allow the application to post incoming tagged SMS Message to your selected channels</string>
-    <string name="card_description">Depending on the rules, Applet will post messages on this channel : %1$s</string>
-    <string name="card_rules">Rules added : %1$s</string>
+    <string name="applet_to_device">To another phone</string>
+    <string name="applet_to_slack">To Slack</string>
+    <string name="applet_to_mail">To email</string>
+    <string name="applet_when">When</string>
+    <string name="applet_send_to">Send to</string>
+    <string name="applet_filters_or">or</string>
+    <string name="applet_content_value">“%1$s”</string>
+    <string name="applet_slack_channel">#%1$s</string>
+    <string name="applet_filter_sender_desc">SMS is from %1$s</string>
+    <string name="applet_filter_content_desc">SMS contains %1$s</string>
     <string name="need_permission">The service need this permission in order to allow your application to access SMS Received to post your desired messages.</string>
     <string name="description_access_slack">Click on the button bellow to pair your app with your slack profile, a Web Browser will be opened select your preferred slack group and authorize the app access</string>
     <string name="sms_permission">Permission to access SMS</string>
-    <string name="terms_and_conditions_login"> <u>Privacy policy</u>.</string>
+    <string name="terms_and_conditions_login"><u>Privacy policy</u></string>
     <string name="permission_dialog">The application need : %1$s permission to guarantee that the application will be functional in fact the feature is %2$s </string>
     <string name="permission_dialog_receive_sms">RECEIVE_SMS</string>
     <string name="permission_dialog_send_sms">SEND_SMS</string>
@@ -57,59 +65,64 @@
     <string name="terms_and_conditions_content"><![CDATA[
 <br>
 <br>
-    <font color=#0000000>
-    <b style="color:black;" >Cross device synchronization or transfer of SMS.</b>
-    Sms pipe app is a Free app that enable the user to sync texts (SMS) across multiple devices ( such as between phone and laptop).
-    This SERVICE is provided by  <b> Cgnu </b> at no cost and is intended for use as is.</p></font>
+<p>This Privacy Policy applies to the <b>Sms Transfer</b> Android application (package name <b>com.sms.pipe</b>).<br>
+<b>App name:</b> Sms Transfer<br>
+<b>Developer name on Google Play:</b> Delak Apps<br>
+<b>Legal entity responsible for the app and for your data:</b> Ghouas Abdelhak, an individual developer based in France, publishing on Google Play under the developer name Delak Apps<br>
+<b>Contact:</b> sms.transfer.pipe@gmail.com or ghouas.abdelhak@gmail.com</p>
+    
+    <b>Cross device synchronization or transfer of SMS.</b>
+    Sms Transfer is a free app that enables the user to sync texts (SMS) across multiple devices (such as between phone and laptop).
+    This SERVICE is provided by <b>Delak Apps (Ghouas Abdelhak)</b> at no cost and is intended for use as is.</p>
 
-<p style="color:black;">This page is used to inform visitors regarding my policies with the data collection, use, and disclosure of Personal Information if anyone decided to use my Service.</p>
-<p style="color:black;">If you choose to use my Service, then you agree to the collection and use of information in relation to this policy.
+<p>This page is used to inform visitors regarding my policies with the data collection, use, and disclosure of Personal Information if anyone decided to use my Service.</p>
+<p>If you choose to use my Service, then you agree to the collection and use of information in relation to this policy.
 The Personal Information that I collect is used for providing and improving the Service.
 I will not use or share your information with anyone except as described in this Privacy Policy.</p>
 <p>The terms used in this Privacy Policy have the same meanings as in our Terms and Conditions,
-which are accessible at <a href="https://sms-pipe-web.web.app/cgu">Sms Pipe web site</a> unless otherwise defined in this Privacy Policy.</p>
+which are accessible at <a href="https://sms-pipe-web.web.app/cgu">Sms Transfer web site</a> unless otherwise defined in this Privacy Policy.</p>
 
-<p style="color:black;"><b>Information Collection and Use</b></p>
-<p style="color:black;">For a better experience, while using our Service, I may require you to provide us with certain personally identifiable information,
+<p><b>Information Collection and Use</b></p>
+<p>For a better experience, while using our Service, I may require you to provide us with certain personally identifiable information,
 including but not limited to <b> SMS</b> , <b>Phone information</b> , <b>Email</b> , <b>first name</b>.
 The information that I request will be retained on your device and is not collected by me in any way.</p>
 <div>
-<p style="color:black;"> The app use third–party services that may collect information used to identify you.</p>
-<p style="color:black;"> Link to the privacy policy of third–party service providers used by the app </p>
+<p> The app use third–party services that may collect information used to identify you.</p>
+<p> Link to the privacy policy of third–party service providers used by the app </p>
 <ul>
     <li><a href=\"https://www.google.com/policies/privacy/\" target=\"_blank\" rel=\"noopener noreferrer\">Google Play Services</a></li>
-<li> <a href=\"https://slack.com/intl/fr-fr/trust/privacy/privacy-policy\"> Slack Services</a </li>
+<li><a href=\"https://slack.com/intl/fr-fr/trust/privacy/privacy-policy\">Slack Services</a></li>
     </ul>
     </div>
-<p style="color:black;" ><strong>Requested permissions</strong></p>
+<p><strong>Requested permissions</strong></p>
 <ul>
-<li style="color:blue;">
-   <b> RECEIVE_MMS</b> -Trigger redirect after MMS message arrival (foreground and background)
+<li>
+    <b> RECEIVE_SMS</b> - Trigger redirect after message arrival (foreground and background)
 </li>
-<li style="color:blue;">
-    <b> RECEIVE_SMS</b> -Trigger redirect after message arrival (foreground and background)
-</li>
-<li style="color:blue;">
-    <b> RECEIVE_WAP_PUSH</b> -Trigger redirect after WAP message arrival
-</li>
-<li style="color:blue;">
+<li>
     <b> SEND_SMS</b> - To transfer your desired SMS to another phone device
+</li>
+<li>
+    <b> INTERNET</b> and <b>ACCESS_NETWORK_STATE</b> - To sign in to your account and to send your messages to Slack
+</li>
+<li>
+    <b> POST_NOTIFICATIONS</b> - To show notifications on Android 13 and later
 </li>
 </ul>
 
-<p style="color:black;" ><strong>Information that your provide</strong></p>
+<p><strong>Information that you provide</strong></p>
 <p>
-Your incomming and outgoing SMS
+Your incoming and outgoing SMS
 </p>
 
-<p style="color:black;" ><strong>How we access data</strong></p>
-<p style="color:black;">
-In case the data is necessary for the applicatio to work like you need , we request dynaic permission to grant Android permissions, We will have access to this data as long as these permissions are garanted to us. You can always manage app permissions in your phone settings
+<p><strong>How we access data</strong></p>
+<p>
+In case the data is necessary for the application to work like you need, we request dynamic permission to grant Android permissions. We will have access to this data as long as these permissions are granted to us. You can always manage app permissions in your phone settings.
 </p>
 
 
-<p style="color:black;" ><strong>How we use this data </strong></p>
-<p style="color:black;">
+<p><strong>How we use this data </strong></p>
+<p>
 The data is necessary for the implementations of the core application functionalities as described on the application page. <br>
 In some cases of using our application, namely:
 <ul>
@@ -121,31 +134,31 @@ In some cases of using our application, namely:
     </li>
 </ul>
 <br>
-<p style="color:black;">
+<p>
 Your SMS data will be sent via encrypted HTTPS secure channel to the server, so that initiates the sending of SMS information to the location specified.
 </p>
 <br>
-After that, the data on SMS, the purpose of sending (-mail,slack channel in Slack, etc..) will be deleted. <b>We do not store this data after function has been executed.</b>
+After that, the data on SMS, the purpose of sending (e-mail, Slack channel, etc.) will be deleted. <b>We do not store this data after function has been executed.</b>
 </p>
 
-<p style="color:black;"><strong>Who has access to this data  </strong></p>
-<p style="color:black;">
-Only the main developer of the application, you can contact him at any time by e-mail ghouas.abdelhak@gmail.com
+<p><strong>Who has access to this data  </strong></p>
+<p>
+Only the main developer of the Sms Transfer application (Ghouas Abdelhak, Delak Apps), you can contact him at any time by e-mail ghouas.abdelhak@gmail.com
 </p>
 
-<p style="color:black;"><strong>Log Data</strong></p>
-<p style="color:black;">I want to inform you that whenever you use my Service, in a case of an error in the app I collect data and information (through third-party products) on your phone called Log Data.
+<p><strong>Log Data</strong></p>
+<p>I want to inform you that whenever you use my Service, in a case of an error in the app I collect data and information (through third-party products) on your phone called Log Data.
 This Log Data may include information such as your device Internet Protocol (“IP”) address, device name, operating system version, the configuration of the app when utilizing my Service,
 the time and date of your use of the Service, and other statistics. </p>
-<p style="color:black;"><strong>Cookies</strong></p>
-<p style="color:black;"> Cookies are files with a small amount of data that are commonly used as anonymous unique identifiers.
+<p><strong>Cookies</strong></p>
+<p> Cookies are files with a small amount of data that are commonly used as anonymous unique identifiers.
 These are sent to your browser from the websites that you visit and are stored on your device\'s internal memory.</p>
-<p style="color:black;"> This Service does not use these “cookies” explicitly. However,the app may use third-party code and libraries that use “cookies” to collect information and improve their services.
+<p> This Service does not use these “cookies” explicitly. However,the app may use third-party code and libraries that use “cookies” to collect information and improve their services.
 You have the option to either accept or refuse these cookies and know when a cookie is being sent to your device.
 If you choose to refuse our cookies, you may not be able to use some portions of this Service.</p>
 
-<p style="color:black;"><strong>Service Providers</strong></p>
-<p style="color:black;">I may employ third-party companies and individuals due to the following reasons:
+<p><strong>Service Providers</strong></p>
+<p>I may employ third-party companies and individuals due to the following reasons:
 </p>
 <ul>
 <li>To facilitate our Service;</li>
@@ -153,35 +166,78 @@ If you choose to refuse our cookies, you may not be able to use some portions of
 <li>To perform Service-related services; or</li>
 <li>To assist us in analyzing how our Service is used.</li>
 </ul>
-<p style="color:black;">I want to inform users of this Service that these third parties have access to their Personal Information.
+<p>I want to inform users of this Service that these third parties have access to their Personal Information.
 The reason is to perform the tasks assigned to them on our behalf. However, they are obligated not to disclose or use the information for any other purpose.
 </p>
-<p style="color:black;"><strong>Security</strong></p>
-<p style="color:black;"> I value your trust in providing us your Personal Information,thus we are striving to use commercially acceptable means of protecting it.
+<p><strong>Security</strong></p>
+<p> I value your trust in providing us your Personal Information,thus we are striving to use commercially acceptable means of protecting it.
 But remember that no method of transmission over the internet, or method of electronic storage is 100% secure and reliable, and I cannot guarantee its absolute security.
-</p style="color:black;"> <p><strong>Links to Other Sites</strong></p>
-<p style="color:black;"> This Service may contain links to other sites. If you click on a third-party link, you will be directed to that site.
+</p><p><strong>Links to Other Sites</strong></p>
+<p> This Service may contain links to other sites. If you click on a third-party link, you will be directed to that site.
 Note that these external sites are not operated by me.Therefore, I strongly advise you to review the Privacy Policy of these websites.
 I have no control over and assume no responsibility for the content, privacy policies, or practices of any third-party sites or services.
 </p>
-<p style="color:black;"><strong>Children’s Privacy</strong></p>
+<p><strong>Children’s Privacy</strong></p>
 <div>
-<p style="color:black;">These Services do not address anyone under the age of 13.
+<p>These Services do not address anyone under the age of 13.
     I do not knowingly collect personally identifiable information from children under 13 years of age.
     In the case I discover that a child under 13 has provided me with personal information,I immediately delete this from our servers.
     If you are a parent or guardian and you are aware that your child has provided us with personal information, please contact me so that I will be able to do the necessary actions.
 </p></div>
-<p style="color:black;"><strong>Changes to This Privacy Policy</strong></p>
-<p style="color:black;"> I may update our Privacy Policy from time to time. Thus, you are advised to review this page periodically for any changes.
+<p><strong>Changes to This Privacy Policy</strong></p>
+<p> I may update our Privacy Policy from time to time. Thus, you are advised to review this page periodically for any changes.
 I will notify you of any changes by posting the new Privacy Policy on this page.</p>
-<p style="color:black;">This policy is effective as of 2022-11-06</p>
-<p style="color:black;"><strong>Contact Us</strong></p>
-<p style="color:black;">If you have any questions or suggestions about my Privacy Policy, do not hesitate to contact me at ghouas.abdelhak@gmail.com.
+<p>This policy is effective as of 2022-11-06 and was last updated on 2026-12-01.</p>
+<p><strong>Contact Us</strong></p>
+<p>If you have any questions or suggestions about the Sms Transfer Privacy Policy, do not hesitate to contact Delak Apps (Ghouas Abdelhak) at sms.transfer.pipe@gmail.com or ghouas.abdelhak@gmail.com.
 </html>]]>
     </string>
-    <string name="transfer_to_slack">transfer to slack</string>
-    <string name="transfer_to_mail">transfer to mail</string>
-    <string name="transfer_to_device">transfer to device</string>
+    <string name="transfer_to_slack">Transfer to Slack</string>
+    <string name="transfer_to_mail">Transfer to mail</string>
+    <string name="transfer_to_device">Transfer to device</string>
 
-
+    <string name="brand_tagline">Forward your SMS to Slack or another device</string>
+    <string name="hint_email">Email</string>
+    <string name="hint_password">Password</string>
+    <string name="hint_username">Username</string>
+    <string name="action_login">Log in</string>
+    <string name="action_sign_up">Sign up</string>
+    <string name="action_continue">Continue</string>
+    <string name="action_accept">Accept</string>
+    <string name="action_deny">Deny</string>
+    <string name="action_close">Close</string>
+    <string name="title_my_applets">My applets</string>
+    <string name="choose_applet_title">Choose your applet</string>
+    <string name="home_empty_title">No applet yet</string>
+    <string name="home_empty_description">Create your first applet to forward your SMS to a Slack channel or to another device.</string>
+    <string name="create_applet_step_1">Create applet 1/2</string>
+    <string name="create_applet_step_2">Create applet 2/2</string>
+    <string name="choose_filter_description">Choose how the received SMS will be filtered</string>
+    <string name="slack_channels_hint">Slack channels</string>
+    <string name="sheet_transfer_title">Transfer your SMS to</string>
+    <string name="add_to_slack_title">Add to Slack</string>
+    <string name="add_to_slack_action">Add your app to Slack</string>
+    <string name="delete_applet_title">Delete your applet</string>
+    <string name="label_name">Name</string>
+    <string name="label_channel">Channel</string>
+    <string name="label_created_at">Created at</string>
+    <string name="delete_applet_warning">Deleting your applet is irreversible</string>
+    <string name="delete_applet_confirm">Are you sure?</string>
+    <string name="action_delete_applet">Delete applet</string>
+    <string name="review_title">We are interested in your opinion</string>
+    <string name="review_question">Are you satisfied with the application?</string>
+    <string name="review_like">Yes, I like it</string>
+    <string name="review_dislike">No, I am not</string>
+    <string name="review_later">Answer later</string>
+    <string name="privacy_sheet_title">Privacy policy &amp; data security</string>
+    <string name="privacy_accept">I have read and understood this document</string>
+    <string name="details_title">Details</string>
+    <string name="action_lets_start">Let\'s start</string>
+    <string name="onboarding_title">Onboarding</string>
+    <string name="onboarding_step1_title">Create account</string>
+    <string name="onboarding_step1_description">Creation of your personal account</string>
+    <string name="onboarding_step2_title">Add to Slack</string>
+    <string name="onboarding_step2_description">Allow your app to access your Slack</string>
+    <string name="onboarding_step3_title">Create your applet</string>
+    <string name="onboarding_step3_description">Create your first applet with its filter in order to post your SMS</string>
 </resources>

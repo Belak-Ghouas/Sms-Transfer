@@ -6,96 +6,160 @@
     android:id="@+id/card"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginVertical="8dp"
-    android:checkable="true"
+    android:layout_marginVertical="6dp"
     android:clickable="true"
     android:focusable="true"
     android:visibility="gone"
     android:layout_marginHorizontal="20dp"
-    app:cardCornerRadius="6dp"
-    app:cardElevation="6dp"
-    app:checkedIconGravity="TOP_END"
     tools:visibility="visible">
 
-    <androidx.appcompat.widget.LinearLayoutCompat
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/container"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="@color/bar_status_color"
-        android:orientation="vertical">
+        android:layout_height="wrap_content"
+        android:padding="16dp">
 
-        <LinearLayout
-            android:layout_width="match_parent"
+        <ImageView
+            android:id="@+id/type_icon"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="@drawable/icon_badge"
+            android:importantForAccessibility="no"
+            android:padding="8dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:src="@drawable/ic_slack_64" />
+
+        <TextView
+            android:id="@+id/card_title"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
             android:layout_marginEnd="8dp"
-            android:orientation="vertical"
-            android:padding="8dp">
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textAppearance="@style/TextAppearance.App.CardTitle"
+            app:layout_constraintBottom_toTopOf="@id/card_subtitle"
+            app:layout_constraintEnd_toStartOf="@id/chevron"
+            app:layout_constraintStart_toEndOf="@id/type_icon"
+            app:layout_constraintTop_toTopOf="@id/type_icon"
+            app:layout_constraintVertical_chainStyle="packed"
+            tools:text="Deliveries" />
 
-            <!-- Title, secondary and supporting text -->
-            <TextView
-                android:id="@+id/card_title"
-                style="@style/home_card_title"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:maxLines="1"
-                android:ellipsize="end"
-                android:text="Title" />
-
-            <TextView
-                android:id="@+id/card_description"
-                style="@style/home_card_description"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:maxLines="2"
-                android:ellipsize="end"
-                android:text="@string/card_description"
-                android:textColor="?android:attr/textColorSecondary" />
-        </LinearLayout>
-
-        <!-- Buttons -->
-        <LinearLayout
-            android:layout_width="match_parent"
+        <TextView
+            android:id="@+id/card_subtitle"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="10dp">
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textAppearance="@style/TextAppearance.App.Supporting"
+            app:layout_constraintBottom_toBottomOf="@id/type_icon"
+            app:layout_constraintEnd_toEndOf="@id/card_title"
+            app:layout_constraintStart_toStartOf="@id/card_title"
+            app:layout_constraintTop_toBottomOf="@id/card_title"
+            tools:text="@string/applet_to_slack" />
+
+        <ImageView
+            android:id="@+id/chevron"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_chevron_right"
+            app:layout_constraintBottom_toBottomOf="@id/type_icon"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/type_icon"
+            app:tint="?attr/colorOnSurfaceVariant" />
+
+        <androidx.constraintlayout.widget.Barrier
+            android:id="@+id/header_bottom"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:barrierDirection="bottom"
+            app:constraint_referenced_ids="type_icon,card_subtitle" />
+
+        <View
+            android:id="@+id/divider"
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_marginTop="14dp"
+            android:background="@color/app_outline"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/header_bottom" />
+
+        <TextView
+            android:id="@+id/label_when"
+            style="@style/Widget.App.RuleLabel"
+            android:layout_marginTop="12dp"
+            android:text="@string/applet_when"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/divider" />
+
+        <TextView
+            android:id="@+id/label_send_to"
+            style="@style/Widget.App.RuleLabel"
+            android:layout_marginTop="8dp"
+            android:text="@string/applet_send_to"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/filters"
+            app:layout_goneMarginTop="12dp" />
+
+        <androidx.constraintlayout.widget.Barrier
+            android:id="@+id/labels_end"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:barrierDirection="end"
+            app:constraint_referenced_ids="label_when,label_send_to" />
+
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/filters"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            app:chipSpacingHorizontal="8dp"
+            app:chipSpacingVertical="6dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/labels_end"
+            app:layout_constraintTop_toTopOf="@id/label_when">
 
             <TextView
-                android:id="@+id/rules"
-                style="@style/home_card_description"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_gravity="start"
-                android:singleLine="false"
-                android:text="@string/card_rules"
-                android:textColor="@color/black" />
+                android:id="@+id/chip_sender"
+                style="@style/Widget.App.InfoChip"
+                android:visibility="gone"
+                app:drawableStartCompat="@drawable/ic_chip_phone"
+                tools:text="+33612345678"
+                tools:visibility="visible" />
 
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:layout_width="match_parent"
+            <TextView
+                android:id="@+id/filters_or"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal">
+                android:gravity="center_vertical"
+                android:importantForAccessibility="no"
+                android:minHeight="32dp"
+                android:text="@string/applet_filters_or"
+                android:textAppearance="@style/TextAppearance.App.Supporting"
+                android:visibility="gone"
+                tools:visibility="visible" />
 
-                <ImageView
-                    android:id="@+id/ic_sms"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:src="@drawable/ic_sms"
-                    android:visibility="gone"
-                    android:layout_marginEnd="15dp"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    tools:visibility="visible" />
-                <ImageView
-                    android:id="@+id/ic_sender"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginEnd="15dp"
-                    android:src="@drawable/ic_phone"
-                    android:visibility="gone"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toStartOf="@id/ic_sms"
-                    tools:visibility="visible" />
-            </androidx.constraintlayout.widget.ConstraintLayout>
-        </LinearLayout>
-    </androidx.appcompat.widget.LinearLayoutCompat>
+            <TextView
+                android:id="@+id/chip_content"
+                style="@style/Widget.App.InfoChip"
+                android:visibility="gone"
+                app:drawableStartCompat="@drawable/ic_chip_sms"
+                tools:text="“code”"
+                tools:visibility="visible" />
+        </com.google.android.material.chip.ChipGroup>
+
+        <TextView
+            android:id="@+id/chip_destination"
+            style="@style/Widget.App.InfoChip.Outlined"
+            android:layout_marginStart="14dp"
+            app:layout_constrainedWidth="true"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0"
+            app:layout_constraintStart_toEndOf="@id/labels_end"
+            app:layout_constraintTop_toTopOf="@id/label_send_to"
+            tools:text="#alerts" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
 </com.google.android.material.card.MaterialCardView>

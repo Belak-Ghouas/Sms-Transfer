@@ -11,5 +11,5 @@ interface MessagingRepository {
 
     suspend fun getListChannels():Result<List<ChannelModel>>
 
-    suspend fun sendMessage(packet : Packet)
+    suspend fun sendMessage(packet : Packet): Result<Unit>
 }

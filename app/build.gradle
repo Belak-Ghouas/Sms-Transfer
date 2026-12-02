@@ -54,6 +54,10 @@ android {
     buildFeatures {
         viewBinding true
     }
+    testOptions {
+        // Lets JVM unit tests run code that calls android.util.Log.
+        unitTests.returnDefaultValues = true
+    }
     namespace 'com.sms.pipe'
 }
 

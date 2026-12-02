@@ -1,189 +1,138 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
+<LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/container"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@drawable/bottom_sheet_rounded"
-    app:behavior_hideable="false"
-    app:behavior_peekHeight="50dp"
-    app:layout_behavior="com.google.android.material.bottomsheet.BottomSheetBehavior" >
+    android:orientation="vertical">
 
-    <ImageView
+    <View
         android:id="@+id/top_bar"
-        android:layout_width="50dp"
-        android:layout_height="4dp"
-        android:layout_marginTop="12dp"
-        android:scaleType="centerCrop"
-        android:src="@drawable/rounded_corner"
-        app:layout_constraintLeft_toLeftOf="parent"
-        app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        style="@style/Widget.App.SheetHandle"
+        android:layout_gravity="center_horizontal" />
 
     <TextView
         android:id="@+id/screen_title"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="40dp"
-        android:text="Delete your applet "
-        android:textColor="@color/black"
-        android:textSize="25sp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        tools:ignore="HardcodedText" />
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="20dp"
+        android:text="@string/delete_applet_title"
+        android:textAppearance="@style/TextAppearance.App.SheetTitle" />
 
     <androidx.appcompat.widget.LinearLayoutCompat
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginVertical="20dp"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="12dp"
         android:orientation="vertical"
         app:divider="@drawable/user_profile_divider"
-        app:layout_constraintBottom_toTopOf="@id/delete_container"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/screen_title"
         app:showDividers="middle">
 
-        <androidx.constraintlayout.widget.ConstraintLayout
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
 
             <TextView
                 android:id="@+id/name_tile"
-                android:layout_width="0dp"
+                android:layout_width="96dp"
                 android:layout_height="wrap_content"
-                android:layout_marginHorizontal="12dp"
-                android:text="name "
-                android:textSize="16sp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
-
+                android:text="@string/label_name"
+                android:textAppearance="@style/TextAppearance.App.Label" />
 
             <TextView
                 android:id="@+id/applet_name"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginHorizontal="12dp"
-                android:text="Applet Name"
-                android:textColor="@color/black"
-                android:textSize="16sp"
+                android:layout_weight="1"
+                android:textAppearance="@style/TextAppearance.App.Value"
                 android:maxLines="2"
                 android:ellipsize="end"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/name_tile" />
+                tools:text="Applet name" />
+        </LinearLayout>
 
-        </androidx.constraintlayout.widget.ConstraintLayout>
-
-        <androidx.constraintlayout.widget.ConstraintLayout
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
 
             <TextView
                 android:id="@+id/channel_title"
-                android:layout_width="0dp"
+                android:layout_width="96dp"
                 android:layout_height="wrap_content"
-                android:layout_marginHorizontal="12dp"
-                android:text="Channel "
-                android:textSize="16sp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
-
+                android:text="@string/label_channel"
+                android:textAppearance="@style/TextAppearance.App.Label" />
 
             <TextView
                 android:id="@+id/channel"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginHorizontal="12dp"
-                android:text="channel name"
-                android:textColor="@color/black"
-                android:textSize="16sp"
+                android:layout_weight="1"
+                android:textAppearance="@style/TextAppearance.App.Value"
                 android:maxLines="2"
                 android:ellipsize="end"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/channel_title" />
-        </androidx.constraintlayout.widget.ConstraintLayout>
+                tools:text="channel name" />
+        </LinearLayout>
 
-        <androidx.constraintlayout.widget.ConstraintLayout
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
 
             <TextView
                 android:id="@+id/created_title"
-                android:layout_width="0dp"
+                android:layout_width="96dp"
                 android:layout_height="wrap_content"
-                android:layout_marginHorizontal="12dp"
-                android:text="Created At "
-                android:textSize="16sp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
-
+                android:text="@string/label_created_at"
+                android:textAppearance="@style/TextAppearance.App.Label" />
 
             <TextView
                 android:id="@+id/created"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginHorizontal="12dp"
-                android:textColor="@color/black"
-                android:textSize="16sp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/created_title"
+                android:layout_weight="1"
+                android:textAppearance="@style/TextAppearance.App.Value"
                 tools:text="@tools:sample/date/ddmmyy" />
-        </androidx.constraintlayout.widget.ConstraintLayout>
+        </LinearLayout>
     </androidx.appcompat.widget.LinearLayoutCompat>
 
-    <androidx.constraintlayout.widget.ConstraintLayout
+    <LinearLayout
         android:id="@+id/delete_container"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="30dp"
-        android:background="@color/delete_applet_background"
-        android:minHeight="150dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent">
+        android:layout_marginTop="20dp"
+        android:background="?attr/colorErrorContainer"
+        android:orientation="vertical"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="20dp">
 
         <TextView
             android:id="@+id/delete_applet_text"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="15dp"
-            android:text="Deleting your applet is irreversible"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            android:text="@string/delete_applet_warning"
+            android:textAppearance="?attr/textAppearanceBodyLarge"
+            android:textColor="?attr/colorOnErrorContainer" />
 
         <TextView
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Are you sure?"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/delete_applet_text" />
+            android:layout_marginTop="2dp"
+            android:text="@string/delete_applet_confirm"
+            android:textAppearance="?attr/textAppearanceBodyMedium"
+            android:textColor="?attr/colorOnErrorContainer" />
 
-        <androidx.appcompat.widget.AppCompatButton
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/delete_btn"
-            android:layout_width="wrap_content"
+            style="@style/Widget.App.Button.Danger"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="18dp"
-            android:background="@drawable/rounded_edge"
-            android:clickable="true"
-            android:drawableEnd="@drawable/ic_delete"
-            android:gravity="center_vertical"
-            android:paddingHorizontal="5dp"
-            android:text=" Delete applet "
-            android:textAllCaps="false"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent" />
-    </androidx.constraintlayout.widget.ConstraintLayout>
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+            android:layout_marginTop="14dp"
+            android:minHeight="52dp"
+            android:text="@string/action_delete_applet" />
+    </LinearLayout>
+</LinearLayout>

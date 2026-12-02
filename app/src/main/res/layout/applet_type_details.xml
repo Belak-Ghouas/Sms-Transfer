@@ -4,9 +4,10 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/on_boarding_color">
+    android:background="?attr/colorPrimary">
     <ImageView
         android:id="@+id/close"
+        android:contentDescription="@string/action_close"
         android:layout_width="32dp"
         android:layout_height="32dp"
         android:layout_margin="12dp"
@@ -22,8 +23,8 @@
         android:layout_height="wrap_content"
         android:elevation="1dp"
         android:textSize="22sp"
-        android:text="Details"
-        android:textColor="@color/black"
+        android:text="@string/details_title"
+        android:textColor="?attr/colorOnSurface"
         android:layout_margin="12dp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
@@ -34,7 +35,7 @@
         android:layout_height="0dp"
         android:layout_marginBottom="60dp"
         android:background="@drawable/bottom_rounded"
-        android:backgroundTint="@color/bar_nav_color"
+        android:backgroundTint="?attr/colorSurface"
         android:orientation="vertical"
         android:paddingHorizontal="10dp"
         android:paddingTop="60dp"
@@ -45,6 +46,7 @@
 
         <ImageView
             android:id="@+id/icon"
+        android:importantForAccessibility="no"
             android:layout_width="64dp"
             android:layout_height="64dp"
             android:layout_margin="12dp"
@@ -60,7 +62,7 @@
             android:layout_marginHorizontal="40dp"
             android:layout_marginTop="18dp"
             android:textSize="16sp"
-            android:textColor="@color/black"
+            android:textColor="?attr/colorOnSurface"
             android:maxLines="6"
             android:ellipsize="end"
             android:text="@string/applet_type_slack_description"/>
@@ -69,23 +71,17 @@
 
     </androidx.appcompat.widget.LinearLayoutCompat>
 
-    <androidx.appcompat.widget.AppCompatButton
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/next"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:minWidth="150dp"
-        android:drawableEnd="@drawable/ic_arrow_right"
-        android:drawablePadding="8dp"
         android:layout_gravity="center_horizontal"
         android:layout_marginBottom="60dp"
-        android:drawableStart="@drawable/ic_slack"
-        android:text ="Let's start"
-        android:textSize="18sp"
-        android:textAllCaps="false"
-        android:textColor="@color/white"
+        app:icon="@drawable/ic_arrow_right"
+        app:iconGravity="textEnd"
+        android:text="@string/action_lets_start"
         android:paddingHorizontal="8dp"
-        android:background="@drawable/rounded_corner"
-        android:backgroundTint="@color/on_boarding_color"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintBottom_toBottomOf="@id/ll_container"

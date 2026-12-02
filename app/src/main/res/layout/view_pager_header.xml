@@ -8,11 +8,9 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Choose your Applet"
-        android:layout_marginBottom="8dp"
-        android:layout_marginStart="20dp"
-        android:textColor="@color/black"
-        android:textSize="16sp"
+        android:text="@string/choose_applet_title"
+        android:layout_marginHorizontal="20dp"
+        android:textAppearance="@style/TextAppearance.App.Label"
         android:maxLines="1"
         android:ellipsize="end"/>
 
@@ -26,6 +24,7 @@
         android:id="@+id/indicator"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:background="@android:color/transparent"
         app:tabBackground="@drawable/tab_selector"
         app:tabGravity="center"
         app:tabIndicatorHeight="0dp"

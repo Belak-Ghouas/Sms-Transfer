@@ -4,15 +4,15 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/on_boarding_color">
+    android:background="?attr/colorPrimary">
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:elevation="1dp"
         android:textSize="22sp"
-        android:text="On Boarding"
-        android:textColor="@color/black"
+        android:text="@string/onboarding_title"
+        android:textColor="?attr/colorOnSurface"
         android:layout_marginTop="60dp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -23,7 +23,7 @@
         android:layout_height="0dp"
         android:layout_marginBottom="60dp"
         android:background="@drawable/bottom_rounded"
-        android:backgroundTint="@color/bar_nav_color"
+        android:backgroundTint="?attr/colorSurface"
         android:orientation="vertical"
         android:paddingHorizontal="10dp"
         android:paddingTop="80dp"
@@ -52,12 +52,13 @@
                     <ImageView
                         android:elevation="2dp"
                         android:id="@+id/icon_first_step"
+                    android:importantForAccessibility="no"
                         android:layout_width="42dp"
                         android:layout_height="42dp"
                         android:background="@drawable/step_done"
                         android:padding="2dp"
                         android:src="@drawable/ic_done"
-                        app:tint="@color/on_boarding_color"
+                        app:tint="?attr/colorPrimary"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
 
@@ -66,8 +67,8 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="12dp"
-                        android:text="Create Account"
-                        android:textColor="@color/black"
+                        android:text="@string/onboarding_step1_title"
+                        android:textColor="?attr/colorOnSurface"
                         android:textSize="16sp"
                         android:maxLines="1"
                         android:ellipsize="end"
@@ -79,7 +80,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="12dp"
-                        android:text="Creation of your personnel account"
+                        android:text="@string/onboarding_step1_description"
                         android:maxLines="2"
                         android:ellipsize="end"
                         app:layout_constraintStart_toEndOf="@id/icon_first_step"
@@ -92,7 +93,7 @@
                     android:layout_width="3dp"
                     android:layout_height="50dp"
                     android:layout_marginStart="60dp"
-                    android:background="@color/on_boarding_color" />
+                    android:background="?attr/colorPrimary" />
 
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:id="@+id/second_step"
@@ -102,12 +103,13 @@
 
                     <ImageView
                         android:id="@+id/icon_second_step"
+                    android:importantForAccessibility="no"
                         android:layout_width="42dp"
                         android:layout_height="42dp"
                         android:padding="12dp"
                         android:background="@drawable/step_inprogress"
                         android:src="@drawable/ic_circle"
-                        app:tint="@color/on_boarding_color"
+                        app:tint="?attr/colorPrimary"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
 
@@ -116,8 +118,8 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="12dp"
-                        android:text="Add to slack"
-                        android:textColor="@color/black"
+                        android:text="@string/onboarding_step2_title"
+                        android:textColor="?attr/colorOnSurface"
                         android:textSize="16sp"
                         android:maxLines="1"
                         android:ellipsize="end"
@@ -129,7 +131,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="12dp"
-                        android:text="Allow your app to access on your slack"
+                        android:text="@string/onboarding_step2_description"
                         android:maxLines="2"
                         android:ellipsize="end"
                         app:layout_constraintStart_toEndOf="@id/icon_second_step"
@@ -142,7 +144,7 @@
                     android:layout_width="3dp"
                     android:layout_height="50dp"
                     android:layout_marginStart="60dp"
-                    android:background="@color/on_boarding_color" />
+                    android:background="?attr/colorPrimary" />
 
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:id="@+id/third_step"
@@ -152,6 +154,7 @@
 
                     <ImageView
                         android:id="@+id/icon_third_step"
+                    android:importantForAccessibility="no"
                         android:layout_width="42dp"
                         android:layout_height="42dp"
                         app:layout_constraintStart_toStartOf="parent"
@@ -159,15 +162,15 @@
                         android:padding="12dp"
                         android:background="@drawable/step_not_done"
                         android:src="@drawable/ic_circle"
-                        app:tint="@color/on_boarding_color" />
+                        app:tint="?attr/colorPrimary" />
 
                     <TextView
                         android:id="@+id/step3_title"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="12dp"
-                        android:text="Create your Applet"
-                        android:textColor="@color/black"
+                        android:text="@string/onboarding_step3_title"
+                        android:textColor="?attr/colorOnSurface"
                         android:textSize="16sp"
                         android:maxLines="1"
                         android:ellipsize="end"
@@ -179,7 +182,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="12dp"
-                        android:text="Create your first applet with its filter in order to post your sms"
+                        android:text="@string/onboarding_step3_description"
                         android:maxLines="2"
                         android:ellipsize="end"
                         app:layout_constraintStart_toEndOf="@id/icon_third_step"
@@ -192,23 +195,17 @@
         </androidx.core.widget.NestedScrollView>
 
         <!-- Continue button always visible outside the scroll -->
-        <androidx.appcompat.widget.AppCompatButton
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/next"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:minWidth="150dp"
             android:layout_marginTop="16dp"
             android:layout_marginBottom="16dp"
-            android:drawableEnd="@drawable/ic_arrow_right"
-            android:drawablePadding="8dp"
-            android:drawableStart="@drawable/ic_slack"
-            android:text="Continue"
-            android:textSize="18sp"
-            android:textAllCaps="false"
-            android:textColor="@color/white"
+        app:icon="@drawable/ic_arrow_right"
+        app:iconGravity="textEnd"
+            android:text="@string/action_continue"
             android:paddingHorizontal="8dp"
-            android:background="@drawable/rounded_corner"
-            android:backgroundTint="@color/on_boarding_color"
             android:layout_gravity="center"/>
 
     </androidx.appcompat.widget.LinearLayoutCompat>

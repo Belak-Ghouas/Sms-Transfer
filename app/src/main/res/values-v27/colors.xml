@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="nav_bar_color">#00000000</color>
+    <!-- Matches the sheet, so the navigation buttons sit on the same surface -->
+    <color name="sheet_nav_bar_color">@color/app_surface</color>
+</resources>

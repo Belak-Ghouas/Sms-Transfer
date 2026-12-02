@@ -77,43 +77,56 @@ class HomeAdapter(
     ) : RecyclerView.ViewHolder(binding.root) {
 
         fun bind(applet: AppletUi) {
+            val context = binding.root.context
             binding.card.setOnClickListener {
                 listener?.invoke(applet)
             }
             binding.card.visibility = View.VISIBLE
             binding.cardTitle.text = applet.appletName
-            binding.cardDescription.text =
-                binding.root.context.getString(R.string.card_description, applet.channelName)
-            applet.filters.forEach {
-                when (it) {
-                    is AppletFilterSender -> binding.icSender.visibility = View.VISIBLE
-                    is AppletFilterContent -> binding.icSms.visibility = View.VISIBLE
+            binding.cardSubtitle.setText(
+                when (applet.type) {
+                    AppletType.SLACK -> R.string.applet_to_slack
+                    AppletType.MAIL -> R.string.applet_to_mail
+                    else -> R.string.applet_to_device
+                }
+            )
+
+            val sender = applet.filters.filterIsInstance<AppletFilterSender>().firstOrNull()?.value
+            val content = applet.filters.filterIsInstance<AppletFilterContent>().firstOrNull()?.value
+            binding.chipSender.apply {
+                visibility = if (sender != null) View.VISIBLE else View.GONE
+                text = sender
+                contentDescription = sender?.let {
+                    context.getString(R.string.applet_filter_sender_desc, it)
                 }
             }
-            binding.rules.text =
-                binding.root.context.getString(
-                    R.string.card_rules,
-                    applet.filters.map { it.toString() }.toString()
-                )
-
-            when (applet.type) {
-                AppletType.SLACK -> {
-                    binding.container.background =
-                        ContextCompat.getDrawable(binding.root.context, R.drawable.gradient_slack)
-                }
-                AppletType.MAIL -> {
-                    binding.container.background =
-                        ContextCompat.getDrawable(binding.root.context, R.drawable.gradient_mail)
-                }
-                AppletType.DEVICE -> {
-                    binding.container.background =
-                        ContextCompat.getDrawable(binding.root.context, R.drawable.gradient_device)
-                }
-
-                else -> {
-                    Log.e(this.classTag, "")
+            binding.chipContent.apply {
+                visibility = if (content != null) View.VISIBLE else View.GONE
+                text = content?.let { context.getString(R.string.applet_content_value, it) }
+                contentDescription = content?.let {
+                    context.getString(R.string.applet_filter_content_desc, it)
                 }
             }
+            binding.filtersOr.visibility =
+                if (sender != null && content != null) View.VISIBLE else View.GONE
+            val hasFilter = sender != null || content != null
+            binding.labelWhen.visibility = if (hasFilter) View.VISIBLE else View.GONE
+            binding.filters.visibility = if (hasFilter) View.VISIBLE else View.GONE
+
+            binding.chipDestination.text =
+                if (applet.type == AppletType.SLACK && !applet.channelName.startsWith("#")) {
+                    context.getString(R.string.applet_slack_channel, applet.channelName)
+                } else {
+                    applet.channelName
+                }
+
+            binding.typeIcon.setImageResource(
+                when (applet.type) {
+                    AppletType.SLACK -> R.drawable.ic_slack_64
+                    AppletType.MAIL -> R.drawable.ic_mail_64
+                    else -> R.drawable.ic_mobile_64
+                }
+            )
         }
     }
 

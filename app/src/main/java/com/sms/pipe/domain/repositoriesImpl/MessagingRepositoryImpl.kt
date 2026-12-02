@@ -7,6 +7,7 @@ import com.sms.pipe.domain.models.Packet
 import com.sms.pipe.domain.models.PacketSlack
 import com.sms.pipe.domain.models.PacketSms
 import com.sms.pipe.domain.repositories.MessagingRepository
+import com.sms.pipe.utils.ErrorCodes.MESSAGING_API_CALL_FAILED
 import com.sms.pipe.utils.Result
 
 class MessagingRepositoryImpl(
@@ -17,10 +18,14 @@ class MessagingRepositoryImpl(
     override fun initialize(token: String) = messagingSlackDataSource.initialize(token)
 
 
-    override suspend fun sendMessage(packet: Packet) {
-        when (packet) {
+    override suspend fun sendMessage(packet: Packet): Result<Unit> {
+        return when (packet) {
             is PacketSlack -> messagingSlackDataSource.sendMessage(packet)
-            is PacketSms -> messagingContact.sendMessage(packet)
+            is PacketSms -> {
+                messagingContact.sendMessage(packet)
+                Result.Success(Unit)
+            }
+            else -> Result.Failure(MESSAGING_API_CALL_FAILED, "unsupported packet type")
         }
     }
 

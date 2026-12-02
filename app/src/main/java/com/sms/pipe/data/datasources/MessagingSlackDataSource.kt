@@ -8,7 +8,7 @@ interface MessagingSlackDataSource {
 
     fun initialize(token:String):Boolean
 
-    suspend fun sendMessage(packetSlack: PacketSlack)
+    suspend fun sendMessage(packetSlack: PacketSlack): Result<Unit>
 
     suspend fun getConversationList(): Result<List<ChannelModel>>
 }

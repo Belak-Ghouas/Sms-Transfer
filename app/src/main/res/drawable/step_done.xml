@@ -4,5 +4,5 @@
     android:shape="ring"
     android:thicknessRatio="2"
     android:useLevel="false" >
-    <solid android:color="@color/white" />
+    <solid android:color="@color/app_primary_container" />
 </shape>

@@ -11,6 +11,10 @@ import android.widget.FrameLayout
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updatePadding
 import androidx.viewbinding.ViewBinding
 import com.google.android.material.snackbar.Snackbar
 import com.sms.pipe.R
@@ -43,16 +47,38 @@ abstract class BaseActivity<VM : BaseActivityViewModel, B : ViewBinding> : AppCo
 
     private var logoutReason: String = ""
 
+    /** Activities whose own views already keep clear of the navigation bar return false. */
+    protected open val padsBottomInset: Boolean = true
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        // Draw behind the system bars on every Android version (Android 15+ enforces it anyway);
+        // applySystemBarInsets() then pads the content so nothing sits under the bars.
+        WindowCompat.setDecorFitsSystemWindows(window, false)
         super.onCreate(savedInstanceState)
         Log.d(this.javaClass.toString(), "OnCreate")
         loadKoinModules(moduleList)
         activityViewModel = getViewModel(clazz = getViewModelClass())
         binding = getViewBinding()
         setContentView(binding.root)
+        applySystemBarInsets()
         initViews()
         initObservers()
+    }
+
+    private fun applySystemBarInsets() {
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { view, insets ->
+            val bars = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+            )
+            val keyboard = insets.getInsets(WindowInsetsCompat.Type.ime())
+            view.updatePadding(
+                left = bars.left,
+                top = bars.top,
+                right = bars.right,
+                bottom = if (padsBottomInset) maxOf(bars.bottom, keyboard.bottom) else 0
+            )
+            insets
+        }
     }
 
     abstract fun initViews()
@@ -209,11 +235,13 @@ abstract class BaseActivity<VM : BaseActivityViewModel, B : ViewBinding> : AppCo
         )
         snack.setAction(actionButton) {
             snack.dismiss()
-        }.setActionTextColor(ContextCompat.getColor(this, R.color.bar_nav_color))
+        }
         val view = snack.view
         val params = view.layoutParams as FrameLayout.LayoutParams
         params.gravity = Gravity.TOP
-        params.topMargin = 50
+        val statusBarHeight = ViewCompat.getRootWindowInsets(binding.root)
+            ?.getInsets(WindowInsetsCompat.Type.systemBars())?.top ?: 0
+        params.topMargin = statusBarHeight + 50
         view.layoutParams = params
         snack.show()
     }

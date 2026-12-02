@@ -4,9 +4,8 @@
     android:shape="ring"
     android:thicknessRatio="2"
     android:useLevel="false" >
-    <solid android:color="@color/bar_nav_color" />
+    <solid android:color="@color/app_surface" />
     <stroke
         android:width="2dp"
-        android:color="@color/on_boarding_color" />
+        android:color="@color/app_primary" />
 </shape>
-

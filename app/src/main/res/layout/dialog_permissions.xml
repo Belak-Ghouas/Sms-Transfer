@@ -5,67 +5,51 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:gravity="center"
-    android:orientation="vertical"
     android:padding="24dp">
-
-    <ImageView
-        android:id="@+id/close_icon"
-        android:layout_width="24dp"
-        android:layout_height="24dp"
-        android:src ="@drawable/ic_close"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        tools:ignore="ContentDescription" />
 
     <TextView
         android:id="@+id/txt_title"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center"
-        android:textSize="18sp"
-        android:textColor="@color/black"
-        android:text="Sms Pipe"
-        android:textStyle="bold"
+        android:text="@string/app_name"
+        android:textAppearance="@style/TextAppearance.App.SheetTitle"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/close_icon"/>
+        app:layout_constraintTop_toTopOf="parent"/>
 
     <TextView
         android:id="@+id/content"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="20dp"
+        android:layout_marginTop="16dp"
         android:gravity="center"
-        android:textColor="@color/black"
-        android:textSize="14sp"
+        android:textAppearance="@style/TextAppearance.App.Supporting"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/txt_title"
         tools:text="@string/permission_dialog" />
 
-
     <Button
         android:id="@+id/accept"
+        style="@style/Widget.Material3.Button"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="24dp"
-        android:text="Accept"
+        android:minHeight="48dp"
+        android:text="@string/action_accept"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/content" />
 
-    <androidx.appcompat.widget.AppCompatButton
+    <Button
         android:id="@+id/deny"
-        android:layout_width="wrap_content"
+        style="@style/Widget.Material3.Button.TextButton"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        android:text="Deny"
-        android:textSize="16sp"
-        android:textStyle="bold"
-        android:textColor="@color/colorSecondaryVariant"
-        android:background="@color/white"
-        android:textAllCaps="false"
+        android:layout_marginTop="4dp"
+        android:minHeight="48dp"
+        android:text="@string/action_deny"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/accept" />

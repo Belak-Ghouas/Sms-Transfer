@@ -9,8 +9,11 @@ import com.sms.pipe.domain.models.PacketSms
 import com.sms.pipe.domain.repositories.AppletRepository
 import com.sms.pipe.domain.repositories.MessagingRepository
 import com.sms.pipe.domain.repositories.UserRepository
+import com.sms.pipe.utils.ErrorCodes.MESSAGING_TEMPORARY_FAILURE
+import com.sms.pipe.utils.Result
 import com.sms.pipe.view.model.AppletType
 import com.sms.pipe.view.model.AppletUi
+import kotlinx.coroutines.withTimeoutOrNull
 
 class OnSMSReceivedUseCase(
     private val messagingRepository: MessagingRepository,
@@ -18,19 +21,40 @@ class OnSMSReceivedUseCase(
     private val userRepository: UserRepository
 ) {
 
-    suspend operator fun invoke(smsReceived: MessageModel) {
+    /**
+     * Forwards the SMS to every enabled applet it matches.
+     *
+     * Slack sends get at most [slackBudgetMillis] in total. Returns the Slack packets that still
+     * have to be sent later: those that failed temporarily and those the budget did not reach.
+     */
+    suspend operator fun invoke(
+        smsReceived: MessageModel,
+        slackBudgetMillis: Long = DEFAULT_SLACK_BUDGET_MILLIS
+    ): List<PacketSlack> {
         Log.d("OnSMSReceivedUseCase", " check enabled applets")
-        val user = userRepository.getUser() ?: return
+        val user = userRepository.getUser() ?: return emptyList()
 
-        appletRepository.getEnabledApplets(user.email).map { applet ->
+        val packets = appletRepository.getEnabledApplets(user.email).mapNotNull { applet ->
             applet.match(smsReceived)?.let {
                 Log.d("OnSMSReceivedUseCase", "Applet Enabled and match : $applet")
-                createPacket(it, smsReceived, user)?.let { packet ->
-                    messagingRepository.sendMessage(packet)
-                }
+                createPacket(it, smsReceived, user)
             }
         }
 
+        packets.filterNot { it is PacketSlack }.forEach { messagingRepository.sendMessage(it) }
+
+        val pending = packets.filterIsInstance<PacketSlack>().toMutableList()
+        val toRetry = mutableListOf<PacketSlack>()
+        withTimeoutOrNull(slackBudgetMillis) {
+            for (packet in pending.toList()) {
+                val result = messagingRepository.sendMessage(packet)
+                pending.remove(packet)
+                if (result is Result.Failure && result.errorCode == MESSAGING_TEMPORARY_FAILURE) {
+                    toRetry.add(packet)
+                }
+            }
+        }
+        return toRetry + pending
     }
 
     private fun createPacket(
@@ -57,5 +81,7 @@ class OnSMSReceivedUseCase(
         }
     }
 
-
+    companion object {
+        const val DEFAULT_SLACK_BUDGET_MILLIS = 8_000L
+    }
 }

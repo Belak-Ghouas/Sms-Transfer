@@ -11,7 +11,7 @@ import com.sms.pipe.databinding.DialogPermissionsBinding
 import com.sms.pipe.utils.ARG_PERMISSION_CONTENT
 import com.sms.pipe.utils.ARG_PERMISSION_TYPE
 
-class PermissionDialog private constructor() : AppCompatDialogFragment() {
+class PermissionDialog : AppCompatDialogFragment() {
 
     private lateinit var binding: DialogPermissionsBinding
 
