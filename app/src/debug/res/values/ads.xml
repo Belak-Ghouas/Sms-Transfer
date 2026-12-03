@@ -2,4 +2,5 @@
     <!-- Debug builds always use Google's sample IDs, not live ads. -->
     <string name="admob_app_id" translatable="false">ca-app-pub-3940256099942544~3347511713</string>
     <string name="admob_banner_ad_unit_id" translatable="false">ca-app-pub-3940256099942544/9214589741</string>
+    <string name="admob_login_banner_ad_unit_id" translatable="false">ca-app-pub-3940256099942544/9214589741</string>
 </resources>

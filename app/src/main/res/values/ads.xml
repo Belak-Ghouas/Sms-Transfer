@@ -1,6 +1,7 @@
 <resources>
     <string name="admob_app_id" translatable="false">ca-app-pub-7360068892859242~5656254885</string>
     <string name="admob_banner_ad_unit_id" translatable="false">ca-app-pub-7360068892859242/1947431393</string>
+    <string name="admob_login_banner_ad_unit_id" translatable="false">ca-app-pub-7360068892859242/7185948652</string>
     <string name="ad_privacy_options">Ad privacy options</string>
     <string name="ad_privacy_error">Unable to update ad privacy choices. Please try again.</string>
 </resources>

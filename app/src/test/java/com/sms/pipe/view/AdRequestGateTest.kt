@@ -1,6 +1,5 @@
 package com.sms.pipe.view
 
-import com.sms.pipe.view.MainActivity.AdRequestGate
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull

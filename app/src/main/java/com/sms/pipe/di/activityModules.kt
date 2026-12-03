@@ -39,7 +39,6 @@ val mainActivityModule = module {
             getAppletsUseCase = get(),
             getUserToken = get(),
             didUserReadPrivacyPolicyUseCase = get(),
-            onTermsAcceptedUseCase = get() ,
             needToShowInAppReview = get(),
             onReviewSuccessUseCase = get()
         )
@@ -48,8 +47,6 @@ val mainActivityModule = module {
     factory { DeleteAppletUseCase(appletRepository = get()) }
     factory { GetAppletsUseCase(appletRepository = get(), userRepository = get()) }
     factory { GetUserTokenUseCase(dataStoreRepository = get()) }
-    factory { DidUserReadPrivacyPolicyUseCase(storeRepository = get()) }
-    factory { OnTermsAcceptedUseCase(dataStoreRepository = get()) }
     factory { NeedToShowInAppReview(dataStoreRepository = get()) }
     factory { OnReviewSuccessUseCase(dataStoreRepository = get()) }
 }

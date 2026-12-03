@@ -7,18 +7,23 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ScrollView
 import androidx.core.text.HtmlCompat
-import androidx.fragment.app.activityViewModels
+import androidx.core.os.bundleOf
 import com.sms.pipe.R
 import com.sms.pipe.databinding.BottomSheetTermsConditionsBinding
 import com.sms.pipe.utils.ARG_IS_TERMS_NEED_ACCEPT
-import com.sms.pipe.view.MainActivityViewModel
+import com.sms.pipe.domain.usecases.OnTermsAcceptedUseCase
 import com.sms.pipe.view.base.BaseBottomSheet
+import org.koin.android.ext.android.inject
 
 
 class PrivacyPoliciesBottomSheet : BaseBottomSheet() {
 
     private lateinit var binding: BottomSheetTermsConditionsBinding
-    private val mainViewModel: MainActivityViewModel by activityViewModels()
+    private val onTermsAcceptedUseCase: OnTermsAcceptedUseCase by inject()
+
+    companion object {
+        const val TERMS_ACCEPTED_RESULT = "terms_accepted"
+    }
 
 
     override fun onCreateView(
@@ -75,8 +80,10 @@ class PrivacyPoliciesBottomSheet : BaseBottomSheet() {
 
 
     private fun onTermsAccepted() {
-        mainViewModel.onTermsAccepted()
+        val fragmentManager = parentFragmentManager
+        onTermsAcceptedUseCase()
         this.dismissNow()
+        fragmentManager.setFragmentResult(TERMS_ACCEPTED_RESULT, bundleOf())
     }
 
 }

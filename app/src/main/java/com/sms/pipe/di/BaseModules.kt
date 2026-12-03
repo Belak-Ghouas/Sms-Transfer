@@ -56,6 +56,8 @@ val baseDataModules = module {
 }
 
 val baseDomainModules = module {
+    factory { DidUserReadPrivacyPolicyUseCase(storeRepository = get()) }
+    factory { OnTermsAcceptedUseCase(dataStoreRepository = get()) }
     factory { GetLoggedUserUseCase(userRepository = get(), updateStepsUseCase = get(), getStepsUseCase = get(), initMessagingUseCase = get()) }
 
     factory { InitMessagingUseCase(userRepository = get(), messagingRepository = get()) }

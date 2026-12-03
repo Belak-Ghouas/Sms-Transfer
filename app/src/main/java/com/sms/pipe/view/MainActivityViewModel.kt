@@ -16,7 +16,6 @@ class MainActivityViewModel(
     private val getAppletsUseCase: GetAppletsUseCase,
     private val getUserToken : GetUserTokenUseCase,
     private val didUserReadPrivacyPolicyUseCase: DidUserReadPrivacyPolicyUseCase,
-    private val onTermsAcceptedUseCase: OnTermsAcceptedUseCase,
     private val needToShowInAppReview : NeedToShowInAppReview,
     private val onReviewSuccessUseCase : OnReviewSuccessUseCase
 ) : BaseActivityViewModel() {
@@ -73,9 +72,6 @@ class MainActivityViewModel(
     }
 
     fun didUserReadPolicy(): Boolean = didUserReadPrivacyPolicyUseCase()
-
-
-    fun onTermsAccepted() = onTermsAcceptedUseCase()
 
 
     fun needToShowReview() = needToShowInAppReview()

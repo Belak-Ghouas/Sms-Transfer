@@ -5,10 +5,7 @@ import android.net.Uri
 import android.os.Bundle
 import android.provider.Settings
 import android.util.Log
-import androidx.core.view.doOnLayout
 import androidx.core.view.isVisible
-import androidx.lifecycle.lifecycleScope
-import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.appcompat.app.AlertDialog
@@ -18,16 +15,10 @@ import androidx.core.view.forEach
 import androidx.navigation.findNavController
 import androidx.navigation.ui.setupWithNavController
 import com.google.android.play.core.review.ReviewManagerFactory
-import com.google.android.gms.ads.AdListener
-import com.google.android.gms.ads.AdRequest
-import com.google.android.gms.ads.AdSize
-import com.google.android.gms.ads.AdView
-import com.google.android.gms.ads.LoadAdError
 import com.google.android.ump.ConsentInformation
 import com.google.android.ump.ConsentRequestParameters
 import com.google.android.ump.UserMessagingPlatform
 import com.sms.pipe.R
-import com.sms.pipe.SmsTransferApp
 import com.sms.pipe.databinding.ActivityMainBinding
 import com.sms.pipe.di.mainActivityModule
 import com.sms.pipe.utils.ARG_IS_TERMS_NEED_ACCEPT
@@ -39,7 +30,6 @@ import com.sms.pipe.view.base.BaseBottomSheet.Companion.ARG_IS_DRAGGABLE
 import org.greenrobot.eventbus.EventBus
 import org.koin.core.module.Module
 import androidx.core.net.toUri
-import kotlinx.coroutines.launch
 
 
 const val PERMISSION_REQUEST_CODE = 99
@@ -55,8 +45,14 @@ class MainActivity : BaseActivity<MainActivityViewModel, ActivityMainBinding>() 
         UserMessagingPlatform.getConsentInformation(this)
     }
     private var consentRequested = false
-    private val adRequestGate = AdRequestGate()
-    private var adView: AdView? = null
+    private val bannerController by lazy {
+        BannerAdController(
+            this, binding.container, binding.adContainer,
+            getString(R.string.admob_banner_ad_unit_id),
+            { consentInformation.canRequestAds() },
+            { updateAdPrivacyOptions() }
+        )
+    }
     private val _adPrivacyOptionsRequired = MutableLiveData(false)
     val adPrivacyOptionsRequired: LiveData<Boolean> = _adPrivacyOptionsRequired
     private val _adPrivacyOptionsEnabled = MutableLiveData(true)
@@ -111,7 +107,7 @@ class MainActivity : BaseActivity<MainActivityViewModel, ActivityMainBinding>() 
 
     private fun completeAdConsent() {
         updateAdPrivacyOptions()
-        startAdsIfAllowed()
+        bannerController.start()
         checkReviews()
     }
 
@@ -126,7 +122,7 @@ class MainActivity : BaseActivity<MainActivityViewModel, ActivityMainBinding>() 
         if (_adPrivacyOptionsRequired.value != true || _adPrivacyOptionsEnabled.value != true ||
             isFinishing || isDestroyed) return
         // Stop refreshing the old banner while the user changes their choices.
-        destroyBanner()
+        bannerController.clear()
         _adPrivacyOptionsEnabled.value = false
         UserMessagingPlatform.showPrivacyOptionsForm(this) { error ->
             if (isFinishing || isDestroyed) return@showPrivacyOptionsForm
@@ -136,80 +132,7 @@ class MainActivity : BaseActivity<MainActivityViewModel, ActivityMainBinding>() 
                 showIndefiniteSnackBar(getString(R.string.ad_privacy_error), getString(R.string.action_close))
             }
             updateAdPrivacyOptions()
-            startAdsIfAllowed()
-        }
-    }
-
-    private fun startAdsIfAllowed() {
-        if (isFinishing || isDestroyed) return
-        val requestVersion = adRequestGate.begin(consentInformation.canRequestAds()) ?: return
-        lifecycleScope.launch {
-            (application as SmsTransferApp).mobileAdsInitialization.await()
-            binding.container.doOnLayout {
-                if (adRequestGate.isCurrent(requestVersion) && adView == null &&
-                    !isFinishing && !isDestroyed && consentInformation.canRequestAds()) {
-                    loadBanner()
-                }
-            }
-        }
-    }
-
-    private fun loadBanner() {
-        val width = (binding.container.width / resources.displayMetrics.density).toInt()
-        if (width <= 0) {
-            Log.e("AdMob", "Cannot load banner: container has no usable width")
-            adRequestGate.reset()
-            return
-        }
-        val banner = AdView(this)
-        banner.adUnitId = getString(R.string.admob_banner_ad_unit_id)
-        banner.setAdSize(AdSize.getLargeAnchoredAdaptiveBannerAdSize(this, width))
-        banner.adListener = object : AdListener() {
-            override fun onAdLoaded() {
-                if (adView !== banner || isFinishing || isDestroyed) return
-                binding.adContainer.isVisible = true
-                updateAdPrivacyOptions()
-            }
-
-            override fun onAdFailedToLoad(error: LoadAdError) {
-                if (adView !== banner) return
-                Log.w("AdMob", "Banner failed (${error.code}): ${error.message}")
-                binding.adContainer.isVisible = false
-                updateAdPrivacyOptions()
-            }
-        }
-        adView = banner
-        binding.adContainer.addView(banner)
-        banner.loadAd(AdRequest.Builder().build())
-        if (!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
-            banner.pause()
-        }
-    }
-
-    private fun destroyBanner() {
-        adRequestGate.reset()
-        binding.adContainer.removeAllViews()
-        adView?.destroy()
-        adView = null
-        binding.adContainer.isVisible = false
-        updateAdPrivacyOptions()
-    }
-
-    internal class AdRequestGate {
-        private var started = false
-        private var version = 0
-
-        fun begin(canRequestAds: Boolean): Int? {
-            if (!canRequestAds || started) return null
-            started = true
-            return version
-        }
-
-        fun isCurrent(requestVersion: Int): Boolean = started && requestVersion == version
-
-        fun reset() {
-            started = false
-            version++
+            bannerController.start()
         }
     }
 
@@ -225,21 +148,10 @@ class MainActivity : BaseActivity<MainActivityViewModel, ActivityMainBinding>() 
 
     override fun onResume() {
         super.onResume()
-        adView?.resume()
         if (needRefresh) {
             needRefresh = false
             showIndefiniteSnackBar("Need to refresh after adding you app to slack ", "refresh")
         }
-    }
-
-    override fun onPause() {
-        adView?.pause()
-        super.onPause()
-    }
-
-    override fun onDestroy() {
-        destroyBanner()
-        super.onDestroy()
     }
 
     override fun initObservers() {

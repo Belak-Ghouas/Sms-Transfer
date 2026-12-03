@@ -17,23 +17,24 @@ available on android play store [Sms Transfer pipe](https://play.google.com/stor
 
 ## AdMob development and release
 
-The main activity displays an adaptive banner above bottom navigation, separated
-from navigation controls. Ads initialize only after UMP permits requests and the
-in-app privacy policy has been acknowledged. Ad privacy options are shown in
-Profile when required by UMP. SMS content, senders, recipients, and account details are not
+The login screen and main activity display adaptive banners separated from
+controls. New users acknowledge the in-app privacy policy before login; ads
+initialize only after acknowledgement and UMP permits requests. Ad privacy
+options are shown on the login screen and in Profile when required by UMP.
+SMS content, senders, recipients, and account details are not
 added to ad requests.
 
 The integration uses Mobile Ads 25.5.0, UMP 4.0.0, Kotlin 2.3.20, and Room 2.8.4.
 The compiler and Room updates are needed to read the SDK's Kotlin metadata.
 
 [Release ad IDs](app/src/main/res/values/ads.xml) configure the production AdMob
-app and banner unit. [Debug overrides](app/src/debug/res/values/ads.xml) use
+app and separate main and login banner units. [Debug overrides](app/src/debug/res/values/ads.xml) use
 Google's sample IDs so development builds do not request live ads.
 
 Before a production release:
 
 1. Confirm that the configured production app ID (`ca-app-pub-...~...`) and banner
-   ID (`ca-app-pub-.../...`) match the intended AdMob app and banner unit. Keep
+   IDs (`ca-app-pub-.../...`) match the intended AdMob app and banner units. Keep
    Google's sample banner ID in debug builds. The `pub-...` publisher ID in
    app-ads.txt is neither of these IDs.
 2. Publish the applicable consent messages in AdMob **Privacy & messaging**.
@@ -54,8 +55,29 @@ Before a production release:
 
 Validate on an emulator or registered test device: first-launch consent,
 returning-user consent, offline consent/ad failures, privacy-option changes,
-activity recreation, background/resume, and banner spacing on small screens.
+activity recreation, background/resume, login/sign-up, keyboard visibility,
+and banner spacing on small screens.
 Use UMP's documented debug settings to force EEA geography on test devices when
 testing your production consent message. Never use live ad requests for testing.
+
+## Firebase Analytics
+
+Firebase Analytics automatically collects usage events from app startup,
+including before the privacy policy is acknowledged. The in-app policy
+discloses this collection; acknowledgement is not recorded as an Analytics
+consent signal. Analytics advertising-ID collection and ad-personalization
+signals are disabled by default; AdMob has separate settings and data practices.
+Do not add SMS content, phone numbers, email addresses, or account details to
+Analytics events or user properties.
+
+Enable Google Analytics for the Firebase project under **Project settings >
+Integrations** if needed. To verify automatic events on a test device, run
+`adb shell setprop debug.firebase.analytics.app com.sms.pipe` and check Firebase
+Analytics DebugView. Afterwards disable debug mode with
+`adb shell setprop debug.firebase.analytics.app .none.`.
+
+Before release, update the companion-site privacy policy and Play Data safety
+declarations, and review whether the app needs an Analytics consent flow for
+its users and regions.
 
 Build and run local tests with `./gradlew :app:assembleDebug :app:testDebugUnitTest`.

@@ -92,6 +92,7 @@ This information is processed for the features described below. Advertising prov
 <ul>
     <li><a href=\"https://www.google.com/policies/privacy/\" target=\"_blank\" rel=\"noopener noreferrer\">Google Play Services</a></li>
     <li><a href="https://policies.google.com/technologies/ads">Google AdMob</a></li>
+    <li><a href="https://firebase.google.com/support/privacy">Google Firebase</a></li>
 <li><a href=\"https://slack.com/intl/fr-fr/trust/privacy/privacy-policy\">Slack Services</a></li>
     </ul>
     </div>
@@ -100,8 +101,14 @@ This information is processed for the features described below. Advertising prov
 AdMob may collect and share IP addresses (which can be used to estimate general location), app and ad interactions, diagnostic information, and device identifiers, including the Android advertising ID and app set ID, for advertising, analytics, and fraud prevention. SDK data is encrypted in transit.</p>
 <p>We do not add SMS content, sender or recipient phone numbers, or your app account details to advertising requests.
 Before initializing ads, we check whether UMP permits ad requests. Where required, a consent message is displayed.
-When required by UMP, you can revisit your choices using the Ad privacy options button in Profile.
+When required by UMP, you can revisit your choices using the Ad privacy options button on the login screen or in Profile.
 You can also reset or delete your advertising ID in Android settings. Declining advertising consent does not disable SMS forwarding.</p>
+<p><strong>Firebase Analytics</strong></p>
+<p>The app uses Google Firebase Analytics to understand app usage and improve the service.
+Analytics runs automatically, including before you acknowledge this document. Google may process app interactions,
+app and device information, and IP addresses, which can be used to estimate general location.
+We do not add SMS content, phone numbers, email addresses, or account details to Analytics events.
+Firebase Analytics advertising ID collection is disabled; AdMob has its own data practices described above.</p>
 <p><strong>Requested permissions</strong></p>
 <ul>
 <li>
@@ -111,7 +118,7 @@ You can also reset or delete your advertising ID in Android settings. Declining 
     <b> SEND_SMS</b> - To transfer your desired SMS to another phone device
 </li>
 <li>
-    <b> INTERNET</b> and <b>ACCESS_NETWORK_STATE</b> - To sign in to your account, send your messages to Slack, and load ads and privacy messages
+    <b> INTERNET</b> and <b>ACCESS_NETWORK_STATE</b> - To sign in to your account, send your messages to Slack, load ads and privacy messages, and send analytics data
 </li>
 <li>
     <b> POST_NOTIFICATIONS</b> - To show notifications on Android 13 and later
