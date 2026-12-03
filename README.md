@@ -60,6 +60,12 @@ and banner spacing on small screens.
 Use UMP's documented debug settings to force EEA geography on test devices when
 testing your production consent message. Never use live ad requests for testing.
 
+Release builds use R8 and the SDKs' bundled keep rules. After changing keep
+rules, test a minified release build, including ad consent, banner loading,
+Firebase, sign-in, and Slack forwarding. The bundle contains final R8 statistics
+in `BUNDLE-METADATA/com.android.tools/r8.json`; each `no*Percentage` value is
+the percentage excluded from that optimization.
+
 ## Firebase Analytics
 
 Firebase Analytics automatically collects usage events from app startup,

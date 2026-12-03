@@ -117,7 +117,7 @@
 
 # ─── Firebase / Crashlytics ──────────────────────────────────────────────────
 -keep class com.google.firebase.** { *; }
--keep class com.google.android.gms.** { *; }
+# Google Play services supplies its own consumer rules.
 -dontwarn com.google.firebase.**
 -dontwarn com.google.android.gms.**
 
