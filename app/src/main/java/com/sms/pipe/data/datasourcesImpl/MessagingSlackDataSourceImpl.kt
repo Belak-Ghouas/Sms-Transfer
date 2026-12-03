@@ -7,7 +7,6 @@ import com.slack.api.methods.SlackApiException
 import com.slack.api.methods.request.chat.ChatPostMessageRequest
 import com.slack.api.methods.request.conversations.ConversationsListRequest
 import com.slack.api.methods.response.chat.ChatPostMessageResponse
-import com.slack.api.model.Conversation
 import com.slack.api.model.ConversationType
 import com.sms.pipe.data.datasources.MessagingSlackDataSource
 import com.sms.pipe.data.models.ChannelModel
@@ -25,9 +24,10 @@ private const val HTTP_TOO_MANY_REQUESTS = 429
 private const val HTTP_SERVER_ERROR = 500
 
 
-class MessagingSlackDataSourceImpl : MessagingSlackDataSource {
-
-    private var slack :MethodsClient? = null
+class MessagingSlackDataSourceImpl internal constructor(
+    private var slack: MethodsClient?
+) : MessagingSlackDataSource {
+    constructor() : this(null)
 
     override fun initialize(token: String):Boolean {
        slack = Slack.getInstance().methods(token)
@@ -72,18 +72,31 @@ class MessagingSlackDataSourceImpl : MessagingSlackDataSource {
         val types: MutableList<ConversationType> = ArrayList()
         types.add(ConversationType.PUBLIC_CHANNEL)
         types.add(ConversationType.PRIVATE_CHANNEL)
-        val builder = ConversationsListRequest.builder().types(types)
         slack?.let { methodsClient ->
             try {
-                val listResponse = methodsClient.conversationsList(builder.build())
-                if (!listResponse.isOk) {
-                   Log.e("API call failed: " , listResponse.error.toString())
-                   return Result.Failure(MESSAGING_API_CALL_FAILED, listResponse.error)
-                }
+                val channels = mutableListOf<ChannelModel>()
+                val seenCursors = mutableSetOf<String>()
+                var cursor: String? = null
+                do {
+                    val request = ConversationsListRequest.builder()
+                        .types(types)
+                        .excludeArchived(true)
+                        .cursor(cursor)
+                        .build()
+                    val response = methodsClient.conversationsList(request)
+                    if (!response.isOk) {
+                        Log.e("API call failed: ", response.error.toString())
+                        return Result.Failure(MESSAGING_API_CALL_FAILED, response.error)
+                    }
 
-                val channels: List<Conversation> = listResponse.channels
-                Log.d("Conversation", channels.map { it.name }.toString())
-                return  Result.Success(channels.map { ChannelModel(it.name) } )
+                    channels.addAll(response.channels.map { ChannelModel(it.name) })
+                    cursor = response.responseMetadata?.nextCursor?.takeIf { it.isNotBlank() }
+                    if (cursor != null && !seenCursors.add(cursor)) {
+                        Log.e("Slack", "Channel listing returned a repeated cursor")
+                        return Result.Failure(MESSAGING_API_CALL_FAILED, "Repeated Slack pagination cursor")
+                    }
+                } while (cursor != null)
+                return Result.Success(channels)
             } catch (e: IOException) {
                 Log.e("API call failed: " , e.toString())
             } catch (e: SlackApiException) {
