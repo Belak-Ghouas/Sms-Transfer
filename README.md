@@ -26,18 +26,21 @@ added to ad requests.
 The integration uses Mobile Ads 25.5.0, UMP 4.0.0, Kotlin 2.3.20, and Room 2.8.4.
 The compiler and Room updates are needed to read the SDK's Kotlin metadata.
 
-[ads.xml](app/src/main/res/values/ads.xml) uses Google's sample app and banner IDs
-in all builds. These display test ads, not revenue-generating ads.
+[Release ad IDs](app/src/main/res/values/ads.xml) configure the production AdMob
+app and banner unit. [Debug overrides](app/src/debug/res/values/ads.xml) use
+Google's sample IDs so development builds do not request live ads.
 
 Before a production release:
 
-1. Create a banner ad unit in AdMob. Replace the sample IDs with the production
-   app ID (`ca-app-pub-...~...`) and banner ID (`ca-app-pub-.../...`), keeping sample
-   IDs in debug resource overrides. The `pub-...` publisher ID in app-ads.txt is
-   neither of these IDs.
+1. Confirm that the configured production app ID (`ca-app-pub-...~...`) and banner
+   ID (`ca-app-pub-.../...`) match the intended AdMob app and banner unit. Keep
+   Google's sample banner ID in debug builds. The `pub-...` publisher ID in
+   app-ads.txt is neither of these IDs.
 2. Publish the applicable consent messages in AdMob **Privacy & messaging**.
    UMP uses the configured app ID to retrieve them; the sample ID does not
-   validate your production consent-message configuration.
+   validate your production consent-message configuration. To test the actual
+   configuration, temporarily use the production app ID in the debug override,
+   but keep the sample banner ID so ads remain test ads.
 3. Confirm app-ads.txt verification and app approval in AdMob.
 4. Update Google Play **Contains ads**, **Advertising ID**, and **Data safety**
    declarations before distributing the ads-enabled build. Google's SDK
