@@ -65,14 +65,14 @@
     <string name="terms_and_conditions_content" formatted="false"><![CDATA[
 <br>
 <br>
-<p>This Privacy Policy applies to the <b>Sms Transfer</b> Android application (package name <b>com.sms.pipe</b>).<br>
-<b>App name:</b> Sms Transfer<br>
+<p>This Privacy Policy applies to the <b>SMS Forwarder</b> Android application (package name <b>com.sms.pipe</b>).<br>
+<b>App name:</b> SMS Forwarder<br>
 <b>Developer name on Google Play:</b> Delak Apps<br>
 <b>Developer responsible for the app and for your data:</b> Delak Apps<br>
 <b>Contact:</b> sms.transfer.pipe@gmail.com</p>
     
     <b>Cross device synchronization or transfer of SMS.</b>
-    Sms Transfer is a free app that enables the user to sync texts (SMS) across multiple devices (such as between phone and laptop).
+    SMS Forwarder is a free app that enables the user to sync texts (SMS) across multiple devices (such as between phone and laptop).
     This SERVICE is provided by <b>Delak Apps</b> at no cost and is intended for use as is.</p>
 
 <p>This page is used to inform visitors regarding my policies with the data collection, use, and disclosure of Personal Information if anyone decided to use my Service.</p>
@@ -80,7 +80,7 @@
 The Personal Information that I collect is used for providing and improving the Service.
 I will not use or share your information with anyone except as described in this Privacy Policy.</p>
 <p>The terms used in this Privacy Policy have the same meanings as in our Terms and Conditions,
-which are accessible at <a href="https://sms-pipe-web.web.app/cgu">Sms Transfer web site</a> unless otherwise defined in this Privacy Policy.</p>
+which are accessible at <a href="https://sms-pipe-web.web.app/cgu">SMS Forwarder web site</a> unless otherwise defined in this Privacy Policy.</p>
 
 <p><b>Information Collection and Use</b></p>
 <p>For a better experience, while using our Service, I may require you to provide us with certain personally identifiable information,
@@ -159,7 +159,7 @@ After that, the data on SMS, the purpose of sending (e-mail, Slack channel, etc.
 
 <p><strong>Who has access to this data  </strong></p>
 <p>
-The Sms Transfer application is provided by Delak Apps. You can contact us at any time by e-mail at sms.transfer.pipe@gmail.com.
+The SMS Forwarder application is provided by Delak Apps. You can contact us at any time by e-mail at sms.transfer.pipe@gmail.com.
 </p>
 
 <p><strong>Log Data</strong></p>
@@ -203,9 +203,9 @@ I have no control over and assume no responsibility for the content, privacy pol
 <p><strong>Changes to This Privacy Policy</strong></p>
 <p> I may update our Privacy Policy from time to time. Thus, you are advised to review this page periodically for any changes.
 I will notify you of any changes by posting the new Privacy Policy on this page.</p>
-<p>This policy is effective as of 2022-11-06 and was last updated on 2026-12-02.</p>
+<p>This policy is effective as of 2022-11-06 and was last updated on 2026-12-04.</p>
 <p><strong>Contact Us</strong></p>
-<p>If you have any questions or suggestions about the Sms Transfer Privacy Policy, do not hesitate to contact Delak Apps at sms.transfer.pipe@gmail.com.
+<p>If you have any questions or suggestions about the SMS Forwarder Privacy Policy, do not hesitate to contact Delak Apps at sms.transfer.pipe@gmail.com.
 </html>]]>
     </string>
     <string name="transfer_to_slack">Transfer to Slack</string>

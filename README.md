@@ -2,6 +2,9 @@
 a way to redirect messages from phone to external api
 available on android play store [Sms Transfer pipe](https://play.google.com/store/apps/details?id=com.sms.pipe)
 
+The [Play Store icon](app/play-store-icon.png) is a 512 × 512 PNG for the store
+listing; launcher icons are included in the Android resources.
+
 ## Keeping the code simple
 
 - Keep existing data, domain, and UI boundaries; do not add layers for one-line
