@@ -6,6 +6,7 @@ import com.sms.pipe.data.models.UserModel
 import com.sms.pipe.domain.models.Packet
 import com.sms.pipe.domain.models.PacketSlack
 import com.sms.pipe.domain.models.PacketSms
+import com.sms.pipe.domain.models.PacketEmail
 import com.sms.pipe.domain.repositories.AppletRepository
 import com.sms.pipe.domain.repositories.MessagingRepository
 import com.sms.pipe.domain.repositories.UserRepository
@@ -25,23 +26,23 @@ class OnSMSReceivedUseCase(
      * Forwards the SMS to every enabled applet it matches.
      *
      * Slack sends get at most [slackBudgetMillis] in total. Returns the Slack packets that still
-     * have to be sent later: those that failed temporarily and those the budget did not reach.
+     * have to be sent later, together with email packets for background delivery.
      */
     suspend operator fun invoke(
         smsReceived: MessageModel,
         slackBudgetMillis: Long = DEFAULT_SLACK_BUDGET_MILLIS
-    ): List<PacketSlack> {
+    ): List<Packet> {
         Log.d("OnSMSReceivedUseCase", " check enabled applets")
         val user = userRepository.getUser() ?: return emptyList()
 
         val packets = appletRepository.getEnabledApplets(user.email).mapNotNull { applet ->
             applet.match(smsReceived)?.let {
-                Log.d("OnSMSReceivedUseCase", "Applet Enabled and match : $applet")
                 createPacket(it, smsReceived, user)
             }
         }
 
-        packets.filterNot { it is PacketSlack }.forEach { messagingRepository.sendMessage(it) }
+        packets.filterNot { it is PacketSlack || it is PacketEmail }
+            .forEach { messagingRepository.sendMessage(it) }
 
         val pending = packets.filterIsInstance<PacketSlack>().toMutableList()
         val toRetry = mutableListOf<PacketSlack>()
@@ -54,7 +55,7 @@ class OnSMSReceivedUseCase(
                 }
             }
         }
-        return toRetry + pending
+        return toRetry + pending + packets.filterIsInstance<PacketEmail>()
     }
 
     private fun createPacket(
@@ -74,6 +75,9 @@ class OnSMSReceivedUseCase(
                 userModel.slack_access_token?.let {
                     PacketSlack("Sms Transfer : "+messageModel.messageBody, appletUi.channelName, it)
                 }
+            }
+            AppletType.MAIL -> {
+                PacketEmail("Sms Transfer : " + messageModel.messageBody, userModel.email)
             }
             else -> {
                 null

@@ -21,12 +21,14 @@ import com.google.android.ump.UserMessagingPlatform
 import com.sms.pipe.R
 import com.sms.pipe.databinding.ActivityMainBinding
 import com.sms.pipe.di.mainActivityModule
+import com.sms.pipe.utils.ARG_APPLET_TYPE
 import com.sms.pipe.utils.ARG_IS_TERMS_NEED_ACCEPT
 import com.sms.pipe.utils.PLAY_STORE_BASE_URL
 import com.sms.pipe.view.base.BaseActivity
 import com.sms.pipe.view.base.BaseBottomSheet.Companion.ARG_HEIGHT_WRAP_CONTENT
 import com.sms.pipe.view.base.BaseBottomSheet.Companion.ARG_IS_CANCELLABLE
 import com.sms.pipe.view.base.BaseBottomSheet.Companion.ARG_IS_DRAGGABLE
+import com.sms.pipe.view.model.AppletType
 import org.greenrobot.eventbus.EventBus
 import org.koin.core.module.Module
 import androidx.core.net.toUri
@@ -223,6 +225,33 @@ class MainActivity : BaseActivity<MainActivityViewModel, ActivityMainBinding>() 
 
     private fun createNewApplet() {
         navController.navigate(R.id.action_navigation_main_to_bottomSheetChooser)
+    }
+
+    fun openAppletCreation(appletType: AppletType): Boolean {
+        if (!isReceiveSMSGranted()) {
+            askReceiveSMSPermission()
+            return false
+        }
+
+        when (appletType) {
+            AppletType.SLACK -> {
+                if (activityViewModel.hasSlack.value != true) {
+                    needRefresh = true
+                    navController.navigate(R.id.action_navigation_main_to_bottomSheetAddToSlack)
+                    return false
+                }
+            }
+            AppletType.DEVICE, AppletType.MAIL -> Unit
+            AppletType.UNKNOWN -> {
+                Log.w("MainActivity", "Cannot create an applet with an unknown type")
+                return false
+            }
+        }
+        val args = Bundle().apply {
+            putString(ARG_APPLET_TYPE, appletType.name)
+        }
+        navController.navigate(R.id.action_navigation_main_to_createAppletActivity, args)
+        return true
     }
 
 

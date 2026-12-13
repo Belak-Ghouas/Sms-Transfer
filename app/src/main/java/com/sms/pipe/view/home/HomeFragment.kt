@@ -37,7 +37,7 @@ class HomeFragment : BaseFragment<HomeViewModel, FragmentHomeBinding>() {
     }
 
     private val homeAdapter: HomeAdapter by lazy {
-        HomeAdapter(::onAppletSelected, data)
+        HomeAdapter(::onAppletSelected, data) { mActivity.openAppletCreation(it) }
     }
 
     override fun getViewBinding() = FragmentHomeBinding.inflate(layoutInflater)

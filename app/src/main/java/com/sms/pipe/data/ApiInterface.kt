@@ -7,6 +7,24 @@ import retrofit2.http.*
 
 interface ApiInterface {
 
+    @GET("/mobile/email/verification")
+    suspend fun emailVerification(@Header("Authorization") authHeader: String): Response<EmailVerification>
+
+    @POST("/mobile/email/verification/send")
+    suspend fun sendEmailVerification(@Header("Authorization") authHeader: String): Response<EmailVerification>
+
+    @POST("/mobile/email/verification/confirm")
+    suspend fun confirmEmailVerification(
+        @Header("Authorization") authHeader: String,
+        @Body code: EmailVerificationCode
+    ): Response<EmailVerification>
+
+    @POST("/mobile/email/forward")
+    suspend fun forwardEmail(
+        @Header("Authorization") authHeader: String,
+        @Body message: EmailForwardRequest
+    ): Response<Unit>
+
     @FormUrlEncoded
     @POST("/mobile/login")
     suspend fun login(
@@ -19,6 +37,7 @@ interface ApiInterface {
 
 
     @FormUrlEncoded
+    @Headers("X-Registration-Client: android")
     @POST("/api/auth/register")
     suspend fun signUp(
         @Field("email") email: String,
@@ -33,3 +52,9 @@ interface ApiInterface {
     @GET("/mobile/delete")
     suspend fun deleteAccount(@Header("Authorization") authHeader: String): Response<Unit>
 }
+
+data class EmailVerification(val verified: Boolean)
+data class EmailVerificationCode(val code: String)
+data class EmailForwardRequest(
+    val content: String, val requestId: String, val createdAt: Long, val ownerEmail: String
+)

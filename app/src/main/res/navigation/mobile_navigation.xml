@@ -63,6 +63,14 @@
             app:destination="@id/bottomSheetChooser" />
 
         <action
+            android:id="@+id/action_navigation_main_to_bottomSheetAddToSlack"
+            app:destination="@id/bottomSheetAddToSlack" />
+
+        <action
+            android:id="@+id/action_navigation_main_to_createAppletActivity"
+            app:destination="@id/createAppletActivity" />
+
+        <action
             android:id="@+id/action_navigation_main_to_privacyPolicy"
             app:destination="@id/privacyPolicy" />
 

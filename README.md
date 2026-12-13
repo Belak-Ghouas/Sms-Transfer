@@ -2,6 +2,11 @@
 a way to redirect messages from phone to external api
 available on android play store [Sms Transfer pipe](https://play.google.com/store/apps/details?id=com.sms.pipe)
 
+After Slack authorization, the companion website can return to the app through
+`smstransfer://slack-connected`. The app resumes through its normal sign-in
+check and refreshes the account's Slack connection. Some browsers require the
+user to tap the website's open-app button.
+
 The [Play Store icon](app/play-store-icon.png) is a 512 × 512 PNG for the store
 listing; launcher icons are included in the Android resources.
 
@@ -90,3 +95,19 @@ declarations, and review whether the app needs an Analytics consent flow for
 its users and regions.
 
 Build and run local tests with `./gradlew :app:assembleDebug :app:testDebugUnitTest`.
+
+## Email forwarding
+
+Email rules forward matching SMS messages to the verified account email through
+the backend and Resend. New accounts verify their email on the website; existing
+accounts verify when they create an email rule. The free limit is four
+forwarding attempts per account per UTC day, subject to the shared Resend
+quota. Failures are shown in Notifications, including when Android notification
+permission is unavailable, or when an account change prevents queued delivery.
+Temporary server failures are retried. Access tokens currently expire after ten
+days; users must sign in again when their session expires.
+
+If an email already has an unverified registration, the app directs its owner
+to register again on the website with the desired credentials and verify the
+email. Deploy the companion backend changes before shipping this Android
+version so it can distinguish recovery from a new registration.

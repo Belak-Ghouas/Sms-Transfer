@@ -30,8 +30,8 @@ class LoginActivityViewModel(
     private val _error = MutableLiveData<Int>()
     val error: LiveData<Int> = _error
 
-    private val _errorSignUp = MutableLiveData<Int>()
-    val errorSignUp: LiveData<Int> = _errorSignUp
+    private val _errorSignUp = MutableLiveData<Int?>()
+    val errorSignUp: LiveData<Int?> = _errorSignUp
 
     private val _isRegistered = MutableLiveData<Boolean>()
     val isRegistered: LiveData<Boolean> = _isRegistered
@@ -68,6 +68,10 @@ class LoginActivityViewModel(
                 _errorSignUp.postValue(errorCode)
             }
         }
+    }
+
+    fun clearSignUpError() {
+        _errorSignUp.value = null
     }
 
     private fun isFirstTime() {

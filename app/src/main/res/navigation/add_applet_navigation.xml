@@ -16,6 +16,18 @@
         <action
             android:id="@+id/action_CreateFilterFragment_to_CreateDeviceFragment"
             app:destination="@id/CreateDeviceFragment" />
+        <action
+            android:id="@+id/action_CreateFilterFragment_to_CreateMailFragment"
+            app:destination="@id/CreateMailFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/CreateMailFragment"
+        android:name="com.sms.pipe.view.addApplet.CreateMailFragment"
+        tools:layout="@layout/fragment_create_mail">
+        <action
+            android:id="@+id/action_CreateMailFragment_to_mainActivity"
+            app:destination="@id/mainActivity" />
     </fragment>
 
 

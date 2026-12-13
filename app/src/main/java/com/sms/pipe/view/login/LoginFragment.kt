@@ -92,6 +92,10 @@ class LoginFragment : BaseFragment<BaseFragmentViewModel, LoginFragmentBinding>(
             ErrorCodes.WRONG_EMAIL_OR_PASSWORD_ERROR -> {
                 binding.error.text = "Error on password or email address"
             }
+            ErrorCodes.EMAIL_UNVERIFIED_ERROR -> {
+                binding.error.setText(com.sms.pipe.R.string.email_registration_verify_message)
+                signActivity.showEmailVerification()
+            }
         }
     }
 

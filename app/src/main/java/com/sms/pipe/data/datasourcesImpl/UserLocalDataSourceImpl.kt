@@ -25,7 +25,9 @@ class UserLocalDataSourceImpl(private val userDao: UserDao): UserLocalDataSource
     }
 
     override suspend fun logout(): Boolean {
-        return userDao.logout()>0
+        val loggedOut = userDao.logout() > 0
+        if (loggedOut) user = null
+        return loggedOut
     }
 
     override suspend fun getUser(): UserModel? {

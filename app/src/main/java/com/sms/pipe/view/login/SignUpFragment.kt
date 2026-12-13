@@ -48,6 +48,16 @@ class SignUpFragment:BaseFragment<BaseFragmentViewModel,SignUpFragmentBinding>()
 
     override fun initObservers() {
         loginViewModel.isRegistered.observe(viewLifecycleOwner,::handleSignUp)
+        loginViewModel.errorSignUp.observe(viewLifecycleOwner) { error ->
+            if (error == null) return@observe
+            if (error == ErrorCodes.EMAIL_UNVERIFIED_ERROR) {
+                loginViewModel.clearSignUpError()
+                (requireActivity() as SignActivity).showAccountRecovery()
+            } else {
+                binding.error.visibility = View.VISIBLE
+                binding.error.setText(com.sms.pipe.R.string.email_registration_failed)
+            }
+        }
     }
 
     private fun handleSignUp(isRegistered : Boolean){

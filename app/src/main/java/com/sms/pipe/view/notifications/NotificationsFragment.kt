@@ -1,7 +1,10 @@
 package com.sms.pipe.view.notifications
 
+import android.content.Context
+import com.sms.pipe.R
 import com.sms.pipe.databinding.FragmentNotificationsBinding
 import com.sms.pipe.di.vmNotificationModules
+import com.sms.pipe.services.SendEmailWorker
 import com.sms.pipe.view.base.BaseFragment
 import org.koin.core.module.Module
 
@@ -16,8 +19,15 @@ class NotificationsFragment : BaseFragment<NotificationsViewModel, FragmentNotif
     }
 
     override fun initObservers() {
-     fragmentViewModel.text.observe(viewLifecycleOwner){
-         binding.textNotifications.text=it
-     }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        val alert = requireContext()
+            .getSharedPreferences(SendEmailWorker.ALERT_PREFERENCES, Context.MODE_PRIVATE)
+            .getString(SendEmailWorker.LAST_ALERT, null)
+        binding.textNotifications.text = alert?.let {
+            getString(R.string.email_forward_last_alert, it)
+        } ?: getString(R.string.email_forward_no_alerts)
     }
 }

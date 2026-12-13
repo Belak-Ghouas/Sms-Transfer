@@ -1,5 +1,27 @@
 <resources>
     <string name="app_name">Sms Transfer</string>
+    <string name="email_forward_notifications">Email forwarding</string>
+    <string name="email_forward_failed">An SMS could not be forwarded by email.</string>
+    <string name="email_forward_limit">The daily email limit was reached. This SMS was not forwarded.</string>
+    <string name="email_forward_sign_in">Email forwarding needs you to sign in or verify your email.</string>
+    <string name="email_forward_account_changed">An SMS was not forwarded because you signed out or switched accounts.</string>
+    <string name="email_forward_no_alerts">No email forwarding alerts.</string>
+    <string name="email_forward_destination">Forward to your account email: %1$s</string>
+    <string name="email_forward_verify_description">Verify your account email to forward up to four SMS messages per day. SMS content is sent through our server and Resend. The shared daily limit may be reached sooner.</string>
+    <string name="email_forward_send_code">Send verification code</string>
+    <string name="email_forward_code">Six-digit verification code</string>
+    <string name="email_forward_verify">Verify email</string>
+    <string name="email_forward_code_sent">A verification code was sent to your account email.</string>
+    <string name="email_forward_verified">Your account email is verified.</string>
+    <string name="email_forward_verify_failed">Verification failed. Check your connection, code and daily limits, then try again.</string>
+    <string name="email_forward_account_missing">Sign in to verify your account email.</string>
+    <string name="email_registration_verify_title">Verify your email</string>
+    <string name="email_registration_verify_message">Sign in on the website to verify your account email, then return to the app and sign in.</string>
+    <string name="email_registration_verify_open">Open website</string>
+    <string name="email_registration_recovery_title">Recover your unverified account</string>
+    <string name="email_registration_recovery_message">Register again on the website using this email and your chosen username and password. Verify the email code there, then return to the app and sign in.</string>
+    <string name="email_registration_failed">Could not create the account. Check your details or try signing in.</string>
+    <string name="email_forward_last_alert">Last email alert: %1$s</string>
 
     <string name="action_settings">Settings</string>
 
@@ -25,7 +47,7 @@
     <string name="sms_content_description">Each time an sms received contains the text entered below the filter will be triggered</string>
     <string name="post_to_slack_description"> This step is required to select your preferable Slack channel to post you automatic message, you can also personalize the content of this message. </string>
     <string name="post_to_device_description"> This step is required to select your preferable phone contact to post you automatic message, you can also personalize the content of this message. </string>
-    <string name="post_to_email_description"> This step is required to select your preferable Email contact to post you automatic message, you can also personalize the content of this message. </string>
+    <string name="post_to_email_description">Forward matching messages to your verified account email.</string>
     <string name="selected_channel">You selected the channel : <b><i> %1$s </i></b> all dedicated filter will send messages on this slack channel  </string>
     <string name="profile_service_description">Allow the application to post incoming tagged SMS Message to your selected channels</string>
     <string name="applet_to_device">To another phone</string>
@@ -52,11 +74,10 @@
     <string name="permission_dialog_read_contact_content"> reading contact on your device to select your desired contact</string>
 
 
-    <string name="applet_type_email_description">Create your Email applet , this will transfer your received SMS that match to the desired email</string>
+    <string name="applet_type_email_description">Forward matching SMS messages to your verified account email.</string>
     <string name="applet_type_device_description">Have another phone and you want to receive some tagged SMS also, you have only to create your filter</string>
     <string name="applet_type_slack_description">Redirect your Received SMS to slack; in order to accomplish the process, you need more steps, pair the app with your slack group</string>
-    <string name="applet_type_email_details">
-        Create your Email applet , this will transfer your received SMS that match to the desired email</string>
+    <string name="applet_type_email_details">Forward matching SMS messages to your verified account email.</string>
     <string name="applet_type_device_details">Have another phone and you want to receive some tagged SMS also, you have only to create your filter</string>
     <string name="applet_type_slack_details">Redirect your Received SMS to slack; in order to accomplish the process, you need more steps, pair the app with your slack group</string>
 
@@ -93,6 +114,7 @@ This information is processed for the features described below. Advertising prov
     <li><a href=\"https://www.google.com/policies/privacy/\" target=\"_blank\" rel=\"noopener noreferrer\">Google Play Services</a></li>
     <li><a href="https://policies.google.com/technologies/ads">Google AdMob</a></li>
     <li><a href="https://firebase.google.com/support/privacy">Google Firebase</a></li>
+    <li><a href="https://resend.com/legal/privacy-policy">Resend</a></li>
 <li><a href=\"https://slack.com/intl/fr-fr/trust/privacy/privacy-policy\">Slack Services</a></li>
     </ul>
     </div>
@@ -154,7 +176,7 @@ In some cases of using our application, namely:
 Your SMS data will be sent via encrypted HTTPS secure channel to the server, so that initiates the sending of SMS information to the location specified.
 </p>
 <br>
-After that, the data on SMS, the purpose of sending (e-mail, Slack channel, etc.) will be deleted. <b>We do not store this data after function has been executed.</b>
+For email forwarding, SMS content and your verified account email are sent to our server and Resend for delivery. Pending messages may be stored on your device while delivery is retried. Resend may retain message content and delivery logs under its privacy policy. Our server stores quota and request fingerprints for abuse prevention.
 </p>
 
 <p><strong>Who has access to this data  </strong></p>

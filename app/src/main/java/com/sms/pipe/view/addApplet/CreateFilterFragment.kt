@@ -119,7 +119,7 @@ class CreateFilterFragment : BaseFragment<CreateFilterViewModel, FragmentCreateF
                 navController.navigate(R.id.action_CreateFilterFragment_to_CreateSlackFragment)
             }
             AppletType.MAIL -> {
-                //todo
+                navController.navigate(R.id.action_CreateFilterFragment_to_CreateMailFragment)
             }
 
             AppletType.DEVICE -> {
@@ -135,25 +135,11 @@ class CreateFilterFragment : BaseFragment<CreateFilterViewModel, FragmentCreateF
 
 
     private fun calculateStateOfValidateButton() {
-        if (binding.chipNumberFilter.isChecked) {
-            val isTextPresent = binding.senderPhoneNumber.text.toString().isNotEmpty()
-            if (isTextPresent) {
-                binding.validateBtn.isEnabled = true
-            } else {
-                binding.validateBtn.isEnabled = false
-                return
-            }
-        }
-
-        if (binding.chipSmsContentFilter.isChecked) {
-            val isTextPresent = binding.senderSmsContent.text.toString().isNotEmpty()
-            if (isTextPresent) {
-                binding.validateBtn.isEnabled = true
-            } else {
-                binding.validateBtn.isEnabled = false
-                return
-            }
-        }
+        val numberChecked = binding.chipNumberFilter.isChecked
+        val contentChecked = binding.chipSmsContentFilter.isChecked
+        binding.validateBtn.isEnabled = (numberChecked || contentChecked) &&
+            (!numberChecked || binding.senderPhoneNumber.text.toString().isNotEmpty()) &&
+            (!contentChecked || binding.senderSmsContent.text.toString().isNotEmpty())
     }
 
 

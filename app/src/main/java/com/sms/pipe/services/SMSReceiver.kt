@@ -6,6 +6,8 @@ import android.content.Intent
 import android.provider.Telephony
 import android.util.Log
 import com.sms.pipe.data.models.MessageModel
+import com.sms.pipe.domain.models.PacketEmail
+import com.sms.pipe.domain.models.PacketSlack
 import com.sms.pipe.domain.usecases.InitMessagingUseCase
 import com.sms.pipe.domain.usecases.OnSMSReceivedUseCase
 import com.sms.pipe.utils.Result
@@ -38,7 +40,11 @@ class SMSReceiver : BroadcastReceiver() {
             try {
                 extractMessage(intent).doIfSuccess { message ->
                     onSmsReceivedUseCase(message).forEach { unsent ->
-                        SendMessageWorker.enqueue(appContext, unsent)
+                        when (unsent) {
+                            is PacketSlack -> SendMessageWorker.enqueue(appContext, unsent)
+                            is PacketEmail -> SendEmailWorker.enqueue(appContext, unsent)
+                            else -> Log.e(tag, "Unsupported forwarding destination")
+                        }
                     }
                 }
             } catch (exception: Exception) {
@@ -62,7 +68,6 @@ class SMSReceiver : BroadcastReceiver() {
             smsBody.append(message.messageBody)
         }
         messageModel.messageBody = smsBody.toString()
-        Log.e(tag, messageModel.toString())
         return Result.Success(messageModel)
     }
 }

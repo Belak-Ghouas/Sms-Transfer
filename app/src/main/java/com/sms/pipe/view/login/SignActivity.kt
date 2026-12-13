@@ -1,17 +1,18 @@
 package com.sms.pipe.view.login
 
 import android.os.Bundle
+import android.content.Intent
+import androidx.appcompat.app.AlertDialog
 import android.util.Log
 import android.view.View
-import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
+import androidx.core.net.toUri
 import androidx.viewpager2.widget.ViewPager2
 import com.google.android.ump.ConsentInformation
 import com.google.android.ump.ConsentRequestParameters
 import com.google.android.ump.UserMessagingPlatform
-import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.tabs.TabLayout
 import com.google.android.material.tabs.TabLayoutMediator
 import com.sms.pipe.R
@@ -184,19 +185,35 @@ class SignActivity : BaseActivity<LoginActivityViewModel, LoginActivityBinding>(
         activityViewModel.isRegistered.observe(this) {
             if (it) {
                 binding.pager.currentItem = 0
-                signUpSuccess()
+                showEmailVerification()
             }
         }
     }
 
-    private fun signUpSuccess() {
-        val snack = Snackbar.make(
-            binding.root,
-            "Signed Up successfully",
-            Snackbar.LENGTH_LONG
-        ).setActionTextColor(ContextCompat.getColor(this, R.color.white))
-            .setBackgroundTint(ContextCompat.getColor(this, R.color.green))
-        snack.show()
+    fun showEmailVerification() {
+        AlertDialog.Builder(this)
+            .setTitle(R.string.email_registration_verify_title)
+            .setMessage(R.string.email_registration_verify_message)
+            .setPositiveButton(R.string.email_registration_verify_open) { _, _ ->
+                startActivity(Intent(
+                    Intent.ACTION_VIEW, "https://sms-pipe-web.web.app/login".toUri()
+                ))
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
+    }
+
+    fun showAccountRecovery() {
+        AlertDialog.Builder(this)
+            .setTitle(R.string.email_registration_recovery_title)
+            .setMessage(R.string.email_registration_recovery_message)
+            .setPositiveButton(R.string.email_registration_verify_open) { _, _ ->
+                startActivity(Intent(
+                    Intent.ACTION_VIEW, "https://sms-pipe-web.web.app/register".toUri()
+                ))
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
     }
 
 

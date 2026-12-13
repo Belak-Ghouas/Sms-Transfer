@@ -9,9 +9,8 @@ class SecureDataStoreImpl(
     private val userLocalDataSource: UserLocalDataSource
 ) : SecureDataStore {
 
-    private val email: String by lazy {
-        userLocalDataSource.userSession()?.email ?: ""
-    }
+    private val email: String
+        get() = userLocalDataSource.userSession()?.email ?: ""
 
     override fun store(key: String, value: String) {
         encryptedSharedPreferences.edit().putString(key + email, value).apply()

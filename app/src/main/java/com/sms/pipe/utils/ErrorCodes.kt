@@ -11,6 +11,7 @@ object ErrorCodes {
     const val EMPTY_FIELDS_ERROR = 2000
     const val USER_NOT_FOUND_ERROR = 2001
     const val WRONG_EMAIL_OR_PASSWORD_ERROR = 2002
+    const val EMAIL_UNVERIFIED_ERROR = 2003
     const val INTERNAL_ERROR = 1000
 
 }
