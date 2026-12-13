@@ -68,6 +68,14 @@ class SignActivity : BaseActivity<LoginActivityViewModel, LoginActivityBinding>(
         supportFragmentManager.setFragmentResultListener(
             PrivacyPoliciesBottomSheet.TERMS_ACCEPTED_RESULT, this
         ) { _, _ -> requestAdConsent() }
+        supportFragmentManager.setFragmentResultListener(
+            RegistrationVerificationBottomSheet.VERIFIED_RESULT, this
+        ) { _, _ ->
+            binding.pager.currentItem = 0
+            showIndefiniteSnackBar(
+                getString(R.string.email_registration_verified), getString(R.string.action_close)
+            )
+        }
         if (didUserReadPolicy()) {
             requestAdConsent()
         } else if (supportFragmentManager.findFragmentByTag(POLICY_TAG) == null) {
@@ -182,25 +190,19 @@ class SignActivity : BaseActivity<LoginActivityViewModel, LoginActivityBinding>(
             showOverlayProgress(it)
         }
 
-        activityViewModel.isRegistered.observe(this) {
-            if (it) {
-                binding.pager.currentItem = 0
-                showEmailVerification()
+        activityViewModel.pendingRegistration.observe(this) { registration ->
+            if (registration != null) {
+                if (supportFragmentManager.findFragmentByTag(
+                        RegistrationVerificationBottomSheet.TAG
+                    ) == null
+                ) {
+                    RegistrationVerificationBottomSheet.newInstance(registration).show(
+                        supportFragmentManager, RegistrationVerificationBottomSheet.TAG
+                    )
+                }
+                activityViewModel.consumePendingRegistration()
             }
         }
-    }
-
-    fun showEmailVerification() {
-        AlertDialog.Builder(this)
-            .setTitle(R.string.email_registration_verify_title)
-            .setMessage(R.string.email_registration_verify_message)
-            .setPositiveButton(R.string.email_registration_verify_open) { _, _ ->
-                startActivity(Intent(
-                    Intent.ACTION_VIEW, "https://sms-pipe-web.web.app/login".toUri()
-                ))
-            }
-            .setNegativeButton(android.R.string.cancel, null)
-            .show()
     }
 
     fun showAccountRecovery() {

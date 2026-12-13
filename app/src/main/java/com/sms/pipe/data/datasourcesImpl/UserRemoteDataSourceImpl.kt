@@ -2,9 +2,11 @@ package com.sms.pipe.data.datasourcesImpl
 
 import android.util.Log
 import com.google.gson.Gson
+import com.google.gson.JsonParseException
 import com.sms.pipe.data.ApiInterface
 import com.sms.pipe.data.datasources.UserRemoteDataSource
 import com.sms.pipe.data.models.ErrorApi
+import com.sms.pipe.data.models.RegistrationResponse
 import com.sms.pipe.data.models.UserModel
 import com.sms.pipe.utils.ErrorCodes.EMPTY_API_RESPONSE
 import com.sms.pipe.utils.ErrorCodes.INTERNAL_ERROR
@@ -12,6 +14,9 @@ import com.sms.pipe.utils.ErrorCodes.NO_NETWORK
 import com.sms.pipe.utils.PhoneUtils
 import com.sms.pipe.utils.Result
 import org.json.JSONObject
+import org.json.JSONException
+import retrofit2.Response
+import java.io.IOException
 
 
 class UserRemoteDataSourceImpl(
@@ -51,26 +56,55 @@ class UserRemoteDataSourceImpl(
 
     }
 
-    override suspend fun signUp(email: String, username: String, password: String): Result<Unit> {
+    override suspend fun signUp(email: String, username: String, password: String): Result<String> =
+        registrationRequest { userApi.signUp(email, password, username) }
+
+    override suspend fun resumeRegistrationVerification(
+        email: String, password: String
+    ): Result<String> = registrationRequest {
+        userApi.resumeRegistrationVerification(email, password)
+    }
+
+    private suspend fun registrationRequest(
+        request: suspend () -> Response<RegistrationResponse>
+    ): Result<String> {
         try {
             return if (phoneUtils.isNetworkOnline()) {
-                val loginResponse = userApi.signUp(email, password, username)
+                val loginResponse = request()
                 if (loginResponse.isSuccessful) {
-                    Result.Success(Unit)
+                    val registration = loginResponse.body()
+                    val token = registration?.verificationToken
+                    if (registration?.verificationRequired == true && !token.isNullOrBlank()) {
+                        Result.Success(token)
+                    } else {
+                        Log.e("UserRemoteDataSource", "Registration response has no verification token")
+                        Result.Failure(EMPTY_API_RESPONSE, "Invalid registration response")
+                    }
                 } else {
 
-                    val errorBody: String? = loginResponse.errorBody()?.string()
-                    val jsonObject = errorBody?.let { JSONObject(it) }
-                    val errorApi =
-                        Gson().fromJson(jsonObject?.get("error").toString(), ErrorApi::class.java)
-                    Result.Failure(errorApi.errorCode, errorApi.message)
+                    val errorBody = loginResponse.errorBody()?.string()
+                    val errorJson = errorBody?.let { JSONObject(it).optJSONObject("error") }
+                    if (errorJson == null) {
+                        Log.e("UserRemoteDataSource", "Invalid registration error response")
+                        Result.Failure(INTERNAL_ERROR, "Could not complete registration")
+                    } else {
+                        val errorApi = Gson().fromJson(errorJson.toString(), ErrorApi::class.java)
+                        Result.Failure(errorApi.errorCode, errorApi.message)
+                    }
                 }
             } else {
 
                 Result.Failure(errorCode = NO_NETWORK, "no network")
             }
-        } catch (exception: Exception) {
-            return Result.Failure(errorCode = INTERNAL_ERROR, "no network")
+        } catch (exception: IOException) {
+            Log.e("UserRemoteDataSource", "Registration failed", exception)
+            return Result.Failure(NO_NETWORK, "Could not connect to registration service")
+        } catch (exception: JSONException) {
+            Log.e("UserRemoteDataSource", "Invalid registration response", exception)
+            return Result.Failure(INTERNAL_ERROR, "Invalid registration response")
+        } catch (exception: JsonParseException) {
+            Log.e("UserRemoteDataSource", "Invalid registration response", exception)
+            return Result.Failure(INTERNAL_ERROR, "Invalid registration response")
         }
     }
 

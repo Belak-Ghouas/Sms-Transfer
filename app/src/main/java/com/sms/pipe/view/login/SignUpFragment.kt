@@ -47,7 +47,6 @@ class SignUpFragment:BaseFragment<BaseFragmentViewModel,SignUpFragmentBinding>()
     }
 
     override fun initObservers() {
-        loginViewModel.isRegistered.observe(viewLifecycleOwner,::handleSignUp)
         loginViewModel.errorSignUp.observe(viewLifecycleOwner) { error ->
             if (error == null) return@observe
             if (error == ErrorCodes.EMAIL_UNVERIFIED_ERROR) {
@@ -60,11 +59,4 @@ class SignUpFragment:BaseFragment<BaseFragmentViewModel,SignUpFragmentBinding>()
         }
     }
 
-    private fun handleSignUp(isRegistered : Boolean){
-        if(isRegistered){
-
-        }else{
-          binding.error.text = "Unknown error please try later"
-        }
-    }
 }

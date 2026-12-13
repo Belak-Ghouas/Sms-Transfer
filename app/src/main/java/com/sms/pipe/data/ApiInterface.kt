@@ -1,11 +1,30 @@
 package com.sms.pipe.data
 
 import com.sms.pipe.data.models.RefreshTokenResponse
+import com.sms.pipe.data.models.RegistrationResponse
 import com.sms.pipe.data.models.UserLoginResponse
 import retrofit2.Response
 import retrofit2.http.*
 
 interface ApiInterface {
+
+    @FormUrlEncoded
+    @POST("/api/auth/mobile/verify/start")
+    suspend fun resumeRegistrationVerification(
+        @Field("email") email: String,
+        @Field("password") password: String
+    ): Response<RegistrationResponse>
+
+    @POST("/api/auth/mobile/verify/send")
+    suspend fun sendRegistrationVerification(
+        @Header("Authorization") verificationToken: String
+    ): Response<EmailVerification>
+
+    @POST("/api/auth/mobile/verify/confirm")
+    suspend fun confirmRegistrationVerification(
+        @Header("Authorization") verificationToken: String,
+        @Body code: EmailVerificationCode
+    ): Response<EmailVerification>
 
     @GET("/mobile/email/verification")
     suspend fun emailVerification(@Header("Authorization") authHeader: String): Response<EmailVerification>
@@ -43,7 +62,7 @@ interface ApiInterface {
         @Field("email") email: String,
         @Field("password") password: String,
         @Field("username") username: String
-    ): Response<Unit>
+    ): Response<RegistrationResponse>
 
     @FormUrlEncoded
     @POST("/api/auth/refresh")

@@ -62,7 +62,15 @@ class LoginFragment : BaseFragment<BaseFragmentViewModel, LoginFragmentBinding>(
     }
 
     override fun initObservers() {
-        loginViewModel.error.observe(this, ::handleError)
+        loginViewModel.error.observe(viewLifecycleOwner) { error ->
+            if (error != null) handleError(error)
+        }
+        loginViewModel.errorSignUp.observe(viewLifecycleOwner) { error ->
+            if (error != null) {
+                binding.error.visibility = View.VISIBLE
+                binding.error.setText(com.sms.pipe.R.string.email_registration_failed)
+            }
+        }
         loginViewModel.isLogged.observe(this, ::loggedIn)
     }
 
@@ -93,8 +101,11 @@ class LoginFragment : BaseFragment<BaseFragmentViewModel, LoginFragmentBinding>(
                 binding.error.text = "Error on password or email address"
             }
             ErrorCodes.EMAIL_UNVERIFIED_ERROR -> {
-                binding.error.setText(com.sms.pipe.R.string.email_registration_verify_message)
-                signActivity.showEmailVerification()
+                loginViewModel.clearLoginError()
+                binding.error.visibility = View.GONE
+                loginViewModel.resumeRegistrationVerification(
+                    binding.inputEmail.text.toString(), binding.inputPassword.text.toString()
+                )
             }
         }
     }

@@ -131,7 +131,9 @@ private class FakeUserRepository : UserRepository {
     )
 
     override suspend fun login(email: String, password: String): Result<UserModel> = Result.Success(user)
-    override suspend fun signUp(email: String, username: String, password: String): Result<Unit> = Result.Success(Unit)
+    override suspend fun signUp(email: String, username: String, password: String): Result<String> = Result.Success("verification-token")
+    override suspend fun resumeRegistrationVerification(email: String, password: String): Result<String> =
+        Result.Success("verification-token")
     override suspend fun getLoggedUser(): Flow<UserModel?> = flowOf(user)
     override suspend fun getUser(): UserModel? = user
     override suspend fun logout() = true

@@ -8,7 +8,8 @@ interface UserRepository {
 
     suspend fun login(email: String, password: String): Result<UserModel>
 
-    suspend fun signUp(email: String, username: String, password: String): Result<Unit>
+    suspend fun signUp(email: String, username: String, password: String): Result<String>
+    suspend fun resumeRegistrationVerification(email: String, password: String): Result<String>
 
     suspend fun getLoggedUser(): Flow<UserModel?>
 

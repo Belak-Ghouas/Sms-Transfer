@@ -29,6 +29,9 @@ class UserRepositoryImpl(
     override suspend fun signUp(email: String, username: String, password: String) =
         userRemoteDataSource.signUp(email, username, password)
 
+    override suspend fun resumeRegistrationVerification(email: String, password: String) =
+        userRemoteDataSource.resumeRegistrationVerification(email, password)
+
 
     override suspend fun getLoggedUser(): Flow<UserModel?> {
         return userLocalDataSource.getLoggedUser()

@@ -14,6 +14,10 @@
     <string name="email_forward_verification_title">Verify your email</string>
     <string name="email_forward_code">Six-digit verification code</string>
     <string name="email_forward_code_placeholder" translatable="false">_ _ _ _ _ _</string>
+    <string name="email_registration_destination">Verification email: %1$s</string>
+    <string name="email_registration_code_description">Enter the six-digit code sent to your email to activate your account. The code expires in 15 minutes.</string>
+    <string name="email_registration_session_expired">Your verification session expired. Sign up again with the same email and password to continue.</string>
+    <string name="email_registration_verified">Email verified. Sign in to continue.</string>
     <string name="email_forward_verify">Verify email</string>
     <string name="email_forward_code_sent">A verification code was sent to your account email.</string>
     <string name="email_forward_verified">Your account email is verified.</string>

@@ -19,11 +19,13 @@ import com.sms.pipe.data.datasources.SecureDataStore
 import com.sms.pipe.databinding.FragmentCreateMailBinding
 import com.sms.pipe.domain.repositories.UserRepository
 import com.sms.pipe.utils.KEY_TOKEN
+import com.sms.pipe.view.EMAIL_VERIFICATION_RESEND_DELAY_MS
+import com.sms.pipe.view.startEmailVerificationResend
+import com.sms.pipe.view.updateEmailVerificationResend
 import com.sms.pipe.view.base.BaseFragment
 import com.sms.pipe.view.base.BaseFragmentViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.koin.android.ext.android.inject
@@ -121,7 +123,8 @@ class CreateMailFragment : BaseFragment<BaseFragmentViewModel, FragmentCreateMai
                     binding.status.setText(R.string.email_forward_account_missing)
                 } else {
                     if (codeSent) {
-                        resendAvailableAt = SystemClock.elapsedRealtime() + RESEND_DELAY_MS
+                        resendAvailableAt = SystemClock.elapsedRealtime() +
+                            EMAIL_VERIFICATION_RESEND_DELAY_MS
                         startResendCountdown()
                     }
                     accountEmail = result.first
@@ -154,24 +157,13 @@ class CreateMailFragment : BaseFragment<BaseFragmentViewModel, FragmentCreateMai
 
     private fun startResendCountdown() {
         resendCountdown?.cancel()
-        resendCountdown = viewLifecycleOwner.lifecycleScope.launch {
-            do {
-                updateSendCodeButton()
-                val remaining = resendAvailableAt - SystemClock.elapsedRealtime()
-                if (remaining <= 0L) break
-                delay(minOf(1000L, remaining))
-            } while (true)
-        }
+        resendCountdown = viewLifecycleOwner.startEmailVerificationResend(
+            resendAvailableAt, ::updateSendCodeButton
+        )
     }
 
     private fun updateSendCodeButton() {
-        val remaining = (resendAvailableAt - SystemClock.elapsedRealtime()).coerceAtLeast(0L)
-        binding.sendCode.isEnabled = !verificationInProgress && remaining == 0L
-        binding.sendCode.text = if (remaining > 0L) {
-            getString(R.string.email_forward_resend_countdown, (remaining + 999L) / 1000L)
-        } else {
-            getString(R.string.email_forward_send_code)
-        }
+        binding.sendCode.updateEmailVerificationResend(resendAvailableAt, verificationInProgress)
     }
 
     private fun storeApplet() {
@@ -188,7 +180,6 @@ class CreateMailFragment : BaseFragment<BaseFragmentViewModel, FragmentCreateMai
     }
 
     companion object {
-        private const val RESEND_DELAY_MS = 60_000L
         private const val RESEND_AVAILABLE_AT = "email_resend_available_at"
     }
 }

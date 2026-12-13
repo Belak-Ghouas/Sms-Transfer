@@ -12,6 +12,7 @@
     android:padding="20dp">
 
     <TextView
+        android:id="@+id/screen_title"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/email_forward_title"
@@ -62,6 +63,7 @@
             android:textAppearance="@style/TextAppearance.App.SheetTitle" />
 
         <TextView
+            android:id="@+id/verification_description"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
