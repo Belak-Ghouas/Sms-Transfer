@@ -9,7 +9,11 @@
     <string name="email_forward_destination">Forward to your account email: %1$s</string>
     <string name="email_forward_verify_description">Verify your account email to forward up to four SMS messages per day. SMS content is sent through our server and Resend. The shared daily limit may be reached sooner.</string>
     <string name="email_forward_send_code">Send verification code</string>
+    <string name="email_forward_resend_countdown">Resend code in %1$d s</string>
+    <string name="email_forward_title">Email forwarding</string>
+    <string name="email_forward_verification_title">Verify your email</string>
     <string name="email_forward_code">Six-digit verification code</string>
+    <string name="email_forward_code_placeholder" translatable="false">_ _ _ _ _ _</string>
     <string name="email_forward_verify">Verify email</string>
     <string name="email_forward_code_sent">A verification code was sent to your account email.</string>
     <string name="email_forward_verified">Your account email is verified.</string>

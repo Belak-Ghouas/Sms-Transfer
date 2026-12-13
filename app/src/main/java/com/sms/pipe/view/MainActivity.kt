@@ -1,6 +1,8 @@
 package com.sms.pipe.view
 
+import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Bundle
 import android.provider.Settings
@@ -35,10 +37,12 @@ import androidx.core.net.toUri
 
 
 const val PERMISSION_REQUEST_CODE = 99
+private const val KEY_PENDING_APPLET_TYPE = "pending_applet_type"
 
 class MainActivity : BaseActivity<MainActivityViewModel, ActivityMainBinding>() {
 
     var needRefresh = false
+    private var pendingAppletType: AppletType? = null
 
     // The bottom navigation bar keeps itself above the system navigation bar.
     override val padsBottomInset = false
@@ -69,6 +73,8 @@ class MainActivity : BaseActivity<MainActivityViewModel, ActivityMainBinding>() 
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        pendingAppletType = savedInstanceState?.getString(KEY_PENDING_APPLET_TYPE)
+            ?.let(AppletType::valueOf)
         super.onCreate(savedInstanceState)
         binding.navView.setupWithNavController(navController)
         activityViewModel.getApplet()
@@ -79,6 +85,11 @@ class MainActivity : BaseActivity<MainActivityViewModel, ActivityMainBinding>() 
                 requestAdConsent()
             }
         }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        pendingAppletType?.let { outState.putString(KEY_PENDING_APPLET_TYPE, it.name) }
+        super.onSaveInstanceState(outState)
     }
 
     private fun requestAdConsent() {
@@ -229,7 +240,8 @@ class MainActivity : BaseActivity<MainActivityViewModel, ActivityMainBinding>() 
 
     fun openAppletCreation(appletType: AppletType): Boolean {
         if (!isReceiveSMSGranted()) {
-            askReceiveSMSPermission()
+            pendingAppletType = appletType
+            askReceiveSMSPermission(onDismissed = { pendingAppletType = null })
             return false
         }
 
@@ -254,6 +266,28 @@ class MainActivity : BaseActivity<MainActivityViewModel, ActivityMainBinding>() 
         return true
     }
 
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<String>,
+        grantResults: IntArray
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode != PERMISSION_REQUEST_CODE) return
+        val receiveSmsIndex = permissions.indexOf(Manifest.permission.RECEIVE_SMS)
+        if (receiveSmsIndex == -1) return
+
+        val appletType = pendingAppletType
+        pendingAppletType = null
+        if (appletType != null &&
+            grantResults.getOrNull(receiveSmsIndex) == PackageManager.PERMISSION_GRANTED
+        ) {
+            if (navController.currentDestination?.id == R.id.bottomSheetChooser) {
+                navController.popBackStack()
+            }
+            openAppletCreation(appletType)
+        }
+    }
+
 
     private fun askPermission() {
         val permissions = allPermissionsAreGranted()
@@ -263,6 +297,7 @@ class MainActivity : BaseActivity<MainActivityViewModel, ActivityMainBinding>() 
     }
 
     override fun onPermissionDenied() {
+        pendingAppletType = null
         showIndefiniteSnackBar(
             "We don't guarantee that the application will be functional without access to Received SMS",
             "Ok"

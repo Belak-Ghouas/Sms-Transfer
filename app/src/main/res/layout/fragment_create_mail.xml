@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true">
@@ -13,45 +14,110 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="@string/email_forward_verify_description"
-        android:textAppearance="@style/TextAppearance.App.Body" />
+        android:text="@string/email_forward_title"
+        android:textAppearance="@style/TextAppearance.App.ScreenTitle" />
 
-    <TextView
-        android:id="@+id/destination"
+    <com.google.android.material.card.MaterialCardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp" />
+        android:layout_marginTop="20dp">
 
-    <Button
-        android:id="@+id/send_code"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="@string/email_forward_send_code" />
-
-    <com.google.android.material.textfield.TextInputLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="@string/email_forward_code">
-        <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/code"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:inputType="number"
-            android:maxLength="6" />
-    </com.google.android.material.textfield.TextInputLayout>
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="16dp">
 
-    <Button
-        android:id="@+id/verify_code"
+            <ImageView
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@drawable/icon_badge"
+                android:importantForAccessibility="no"
+                android:padding="8dp"
+                android:src="@drawable/ic_mail_64" />
+
+            <TextView
+                android:id="@+id/destination"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_weight="1"
+                android:textAppearance="@style/TextAppearance.App.Body" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <LinearLayout
+        android:id="@+id/verification_section"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="@string/email_forward_verify" />
+        android:layout_marginTop="24dp"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/email_forward_verification_title"
+            android:textAppearance="@style/TextAppearance.App.SheetTitle" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/email_forward_verify_description"
+            android:textAppearance="@style/TextAppearance.App.Supporting" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/send_code"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:minHeight="52dp"
+            android:text="@string/email_forward_send_code" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:hint="@string/email_forward_code"
+            app:counterEnabled="true"
+            app:counterMaxLength="6"
+            app:expandedHintEnabled="false"
+            app:placeholderText="@string/email_forward_code_placeholder"
+            app:placeholderTextAppearance="@style/TextAppearance.App.SheetTitle">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/code"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="monospace"
+                android:gravity="center"
+                android:imeOptions="actionDone"
+                android:inputType="number"
+                android:letterSpacing="0.2"
+                android:maxLength="6"
+                android:textAppearance="@style/TextAppearance.App.SheetTitle" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/verify_code"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:minHeight="52dp"
+            android:text="@string/email_forward_verify" />
+    </LinearLayout>
 
     <TextView
         android:id="@+id/status"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp" />
+        android:layout_marginTop="16dp"
+        android:accessibilityLiveRegion="polite"
+        android:textAppearance="@style/TextAppearance.App.Supporting" />
 
     <Button
         android:id="@+id/validate_btn"
@@ -59,6 +125,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
         android:enabled="false"
+        android:minHeight="52dp"
         android:text="@string/action_continue" />
 </LinearLayout>
 </ScrollView>

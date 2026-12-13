@@ -1,5 +1,6 @@
 package com.sms.pipe.view
 
+import android.content.DialogInterface
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -61,6 +62,11 @@ class PermissionDialog : AppCompatDialogFragment() {
         }
     }
 
+
+    override fun onCancel(dialog: DialogInterface) {
+        super.onCancel(dialog)
+        onDenyClicked?.invoke()
+    }
 
     override fun onDestroy() {
         super.onDestroy()

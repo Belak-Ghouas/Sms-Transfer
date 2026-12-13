@@ -12,6 +12,10 @@
 # ─── App data / domain models (Gson, Room, Retrofit) ────────────────────────
 # Keep all classes in the models package so Gson can reflect over them
 -keep class com.sms.pipe.data.models.** { *; }
+# Email API models live outside the models package and are reflected by Gson.
+-keep class com.sms.pipe.data.EmailVerification { *; }
+-keep class com.sms.pipe.data.EmailVerificationCode { *; }
+-keep class com.sms.pipe.data.EmailForwardRequest { *; }
 -keep class com.sms.pipe.data.db.entity.** { *; }
 -keep class com.sms.pipe.data.datasourcesImpl.AppletDataSourceImpl$AppletFilterType { *; }
 -keep class com.sms.pipe.domain.** { *; }

@@ -3,8 +3,11 @@ package com.sms.pipe.view.addApplet
 import android.Manifest
 import android.content.pm.PackageManager
 import android.os.Build
+import android.os.Bundle
+import android.os.SystemClock
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
+import androidx.core.view.isVisible
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
@@ -19,6 +22,8 @@ import com.sms.pipe.utils.KEY_TOKEN
 import com.sms.pipe.view.base.BaseFragment
 import com.sms.pipe.view.base.BaseFragmentViewModel
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.koin.android.ext.android.inject
@@ -33,6 +38,19 @@ class CreateMailFragment : BaseFragment<BaseFragmentViewModel, FragmentCreateMai
     private val userRepository: UserRepository by inject()
     private val secureDataStore: SecureDataStore by inject()
     private var accountEmail: String? = null
+    private var resendAvailableAt = 0L
+    private var verificationInProgress = false
+    private var resendCountdown: Job? = null
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        resendAvailableAt = savedInstanceState?.getLong(RESEND_AVAILABLE_AT) ?: 0L
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        outState.putLong(RESEND_AVAILABLE_AT, resendAvailableAt)
+        super.onSaveInstanceState(outState)
+    }
 
     private val notificationPermission = registerForActivityResult(
         ActivityResultContracts.RequestPermission()
@@ -42,6 +60,7 @@ class CreateMailFragment : BaseFragment<BaseFragmentViewModel, FragmentCreateMai
     override fun getViewModelClass() = BaseFragmentViewModel::class
 
     override fun initViews() {
+        startResendCountdown()
         binding.sendCode.setOnClickListener {
             runVerification(codeSent = true) { token -> api.sendEmailVerification(token) }
         }
@@ -85,10 +104,12 @@ class CreateMailFragment : BaseFragment<BaseFragmentViewModel, FragmentCreateMai
         codeSent: Boolean = false,
         request: suspend (String) -> Response<EmailVerification>
     ) {
+        verificationInProgress = true
         binding.sendCode.isEnabled = false
         binding.verifyCode.isEnabled = false
         binding.validateBtn.isEnabled = false
         viewLifecycleOwner.lifecycleScope.launch {
+            var isVerified = false
             try {
                 val result = withContext(Dispatchers.IO) {
                     val user = userRepository.getUser()
@@ -99,6 +120,10 @@ class CreateMailFragment : BaseFragment<BaseFragmentViewModel, FragmentCreateMai
                 if (result == null) {
                     binding.status.setText(R.string.email_forward_account_missing)
                 } else {
+                    if (codeSent) {
+                        resendAvailableAt = SystemClock.elapsedRealtime() + RESEND_DELAY_MS
+                        startResendCountdown()
+                    }
                     accountEmail = result.first
                     binding.destination.text =
                         getString(R.string.email_forward_destination, result.first)
@@ -106,6 +131,7 @@ class CreateMailFragment : BaseFragment<BaseFragmentViewModel, FragmentCreateMai
                     if (!result.second.isSuccessful || verification == null) {
                         binding.status.setText(R.string.email_forward_verify_failed)
                     } else if (verification.verified) {
+                        isVerified = true
                         binding.status.setText(R.string.email_forward_verified)
                         binding.validateBtn.isEnabled = true
                     } else {
@@ -118,9 +144,33 @@ class CreateMailFragment : BaseFragment<BaseFragmentViewModel, FragmentCreateMai
             } catch (exception: IOException) {
                 binding.status.setText(R.string.email_forward_verify_failed)
             } finally {
-                binding.sendCode.isEnabled = true
+                verificationInProgress = false
+                binding.verificationSection.isVisible = !isVerified
+                updateSendCodeButton()
                 binding.verifyCode.isEnabled = true
             }
+        }
+    }
+
+    private fun startResendCountdown() {
+        resendCountdown?.cancel()
+        resendCountdown = viewLifecycleOwner.lifecycleScope.launch {
+            do {
+                updateSendCodeButton()
+                val remaining = resendAvailableAt - SystemClock.elapsedRealtime()
+                if (remaining <= 0L) break
+                delay(minOf(1000L, remaining))
+            } while (true)
+        }
+    }
+
+    private fun updateSendCodeButton() {
+        val remaining = (resendAvailableAt - SystemClock.elapsedRealtime()).coerceAtLeast(0L)
+        binding.sendCode.isEnabled = !verificationInProgress && remaining == 0L
+        binding.sendCode.text = if (remaining > 0L) {
+            getString(R.string.email_forward_resend_countdown, (remaining + 999L) / 1000L)
+        } else {
+            getString(R.string.email_forward_send_code)
         }
     }
 
@@ -135,5 +185,10 @@ class CreateMailFragment : BaseFragment<BaseFragmentViewModel, FragmentCreateMai
         applet.userId = email
         binding.validateBtn.isEnabled = false
         createAppletViewModel.storeApplet()
+    }
+
+    companion object {
+        private const val RESEND_DELAY_MS = 60_000L
+        private const val RESEND_AVAILABLE_AT = "email_resend_available_at"
     }
 }
