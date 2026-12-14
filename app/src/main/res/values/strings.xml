@@ -3,7 +3,7 @@
     <string name="app_announcements_channel_description">New features and updates from SMS Forwarder.</string>
     <string name="app_announcements_permission_denied">Announcement notifications are blocked. You can allow notifications later from Profile.</string>
     <string name="app_announcements_registration_failed">Could not register for announcements. Check your connection. Registration will retry automatically.</string>
-    <string name="app_name">Sms Transfer</string>
+    <string name="app_name">Sms Forwarder</string>
     <string name="email_forward_notifications">Email forwarding</string>
     <string name="email_forward_failed">An SMS could not be forwarded by email.</string>
     <string name="email_forward_limit">The daily email limit was reached. This SMS was not forwarded.</string>
