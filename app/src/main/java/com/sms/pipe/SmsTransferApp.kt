@@ -8,6 +8,7 @@ import com.google.android.gms.ads.MobileAds
 import com.sms.pipe.di.baseDataModules
 import com.sms.pipe.di.baseDomainModules
 import com.sms.pipe.di.viewModule
+import com.sms.pipe.services.AnnouncementMessagingService
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -40,6 +41,7 @@ class SmsTransferApp : Application() {
     override fun onCreate() {
         super.onCreate()
         FirebaseApp.initializeApp(this)
+        AnnouncementMessagingService.createChannel(this)
         FirebaseCrashlytics.getInstance().apply {
             setCustomKey(
                 "VERSION_CODE",

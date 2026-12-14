@@ -21,6 +21,9 @@ class ProfileFragment : BaseFragment<ProfileViewModel, FragmentProfileBinding>()
     override fun getViewModelClass() = ProfileViewModel::class
 
     override fun initViews() {
+        binding.appAnnouncements.setOnClickListener {
+            mainActivity.showAnnouncementOptions()
+        }
         binding.adPrivacyOptions.setOnClickListener {
             mainActivity.showAdPrivacyOptions()
         }

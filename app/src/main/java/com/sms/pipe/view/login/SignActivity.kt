@@ -22,9 +22,6 @@ import com.sms.pipe.domain.usecases.DidUserReadPrivacyPolicyUseCase
 import com.sms.pipe.utils.ARG_IS_TERMS_NEED_ACCEPT
 import com.sms.pipe.utils.ARG_LOGOUT_UNAUTHORIZED
 import com.sms.pipe.view.base.BaseActivity
-import com.sms.pipe.view.base.BaseBottomSheet.Companion.ARG_HEIGHT_WRAP_CONTENT
-import com.sms.pipe.view.base.BaseBottomSheet.Companion.ARG_IS_CANCELLABLE
-import com.sms.pipe.view.base.BaseBottomSheet.Companion.ARG_IS_DRAGGABLE
 import com.sms.pipe.view.BannerAdController
 import org.koin.android.ext.android.inject
 import org.koin.core.module.Module
@@ -39,20 +36,20 @@ class SignActivity : BaseActivity<LoginActivityViewModel, LoginActivityBinding>(
     override fun getViewBinding() = LoginActivityBinding.inflate(layoutInflater)
 
     private lateinit var pagerAdapter: ViewPagerFragmentAdapter
-    private val didUserReadPolicy: DidUserReadPrivacyPolicyUseCase by inject()
-    private val consentInformation by lazy { UserMessagingPlatform.getConsentInformation(this) }
-    private var consentRequested = false
-    private var consentUpdateComplete = false
-    private var bannerVisible = false
+    private val hasAcceptedPrivacyPolicyForAds: DidUserReadPrivacyPolicyUseCase by inject()
+    private val adConsentInformation by lazy { UserMessagingPlatform.getConsentInformation(this) }
+    private var adConsentRefreshRequested = false
+    private var adConsentRefreshComplete = false
+    private var isBannerAdVisible = false
     private var keyboardVisible = false
-    private val bannerController by lazy {
+    private val bannerAdController by lazy {
         BannerAdController(
             this, binding.root, binding.adContainer,
             getString(R.string.admob_login_banner_ad_unit_id),
-            { consentInformation.canRequestAds() },
+            { adConsentInformation.canRequestAds() },
             {
-                bannerVisible = it
-                updateAdViews()
+                isBannerAdVisible = it
+                updateAdVisibility()
             }
         )
     }
@@ -66,9 +63,6 @@ class SignActivity : BaseActivity<LoginActivityViewModel, LoginActivityBinding>(
         didComeFromDeepLink()
         didComeFromLogout()
         supportFragmentManager.setFragmentResultListener(
-            PrivacyPoliciesBottomSheet.TERMS_ACCEPTED_RESULT, this
-        ) { _, _ -> requestAdConsent() }
-        supportFragmentManager.setFragmentResultListener(
             RegistrationVerificationBottomSheet.VERIFIED_RESULT, this
         ) { _, _ ->
             binding.pager.currentItem = 0
@@ -76,18 +70,8 @@ class SignActivity : BaseActivity<LoginActivityViewModel, LoginActivityBinding>(
                 getString(R.string.email_registration_verified), getString(R.string.action_close)
             )
         }
-        if (didUserReadPolicy()) {
-            requestAdConsent()
-        } else if (supportFragmentManager.findFragmentByTag(POLICY_TAG) == null) {
-            PrivacyPoliciesBottomSheet().apply {
-                isCancelable = false
-                arguments = Bundle().apply {
-                    putBoolean(ARG_IS_TERMS_NEED_ACCEPT, true)
-                    putBoolean(ARG_IS_CANCELLABLE, false)
-                    putBoolean(ARG_IS_DRAGGABLE, false)
-                    putBoolean(ARG_HEIGHT_WRAP_CONTENT, false)
-                }
-            }.show(supportFragmentManager, POLICY_TAG)
+        if (hasAcceptedPrivacyPolicyForAds()) {
+            refreshAdConsentStatus()
         }
     }
 
@@ -106,7 +90,7 @@ class SignActivity : BaseActivity<LoginActivityViewModel, LoginActivityBinding>(
     override fun initViews() {
         ViewCompat.setOnApplyWindowInsetsListener(binding.pager) { _, insets ->
             keyboardVisible = insets.isVisible(WindowInsetsCompat.Type.ime())
-            updateAdViews()
+            updateAdVisibility()
             insets
         }
         binding.adPrivacyOptions.setOnClickListener { showAdPrivacyOptions() }
@@ -122,40 +106,34 @@ class SignActivity : BaseActivity<LoginActivityViewModel, LoginActivityBinding>(
         }.attach()
     }
 
-    private fun requestAdConsent() {
-        if (consentRequested || isFinishing || isDestroyed) return
-        consentRequested = true
-        consentInformation.requestConsentInfoUpdate(
+    private fun refreshAdConsentStatus() {
+        if (adConsentRefreshRequested || isFinishing || isDestroyed) return
+        adConsentRefreshRequested = true
+        adConsentInformation.requestConsentInfoUpdate(
             this,
             ConsentRequestParameters.Builder().build(),
             {
                 if (isFinishing || isDestroyed) return@requestConsentInfoUpdate
-                UserMessagingPlatform.loadAndShowConsentFormIfRequired(this) { error ->
-                    if (isFinishing || isDestroyed) return@loadAndShowConsentFormIfRequired
-                    if (error != null) {
-                        Log.w("AdMob", "Consent form failed (${error.errorCode}): ${error.message}")
-                    }
-                    completeAdConsent()
-                }
+                onAdConsentStatusRefreshed()
             },
             { error ->
                 if (!isFinishing && !isDestroyed) {
                     Log.w("AdMob", "Consent update failed (${error.errorCode}): ${error.message}")
-                    completeAdConsent()
+                    onAdConsentStatusRefreshed()
                 }
             }
         )
     }
 
-    private fun completeAdConsent() {
-        consentUpdateComplete = true
-        updateAdViews()
-        bannerController.start()
+    private fun onAdConsentStatusRefreshed() {
+        adConsentRefreshComplete = true
+        updateAdVisibility()
+        bannerAdController.start()
     }
 
     private fun showAdPrivacyOptions() {
         if (isFinishing || isDestroyed || !binding.adPrivacyOptions.isEnabled) return
-        bannerController.clear()
+        bannerAdController.clear()
         binding.adPrivacyOptions.isEnabled = false
         UserMessagingPlatform.showPrivacyOptionsForm(this) { error ->
             if (isFinishing || isDestroyed) return@showPrivacyOptionsForm
@@ -164,15 +142,15 @@ class SignActivity : BaseActivity<LoginActivityViewModel, LoginActivityBinding>(
                 Log.w("AdMob", "Privacy options failed (${error.errorCode}): ${error.message}")
                 showIndefiniteSnackBar(getString(R.string.ad_privacy_error), getString(R.string.action_close))
             }
-            updateAdViews()
-            bannerController.start()
+            updateAdVisibility()
+            bannerAdController.start()
         }
     }
 
-    private fun updateAdViews() {
-        binding.adsSection.isVisible = bannerVisible && !keyboardVisible
-        binding.adPrivacyOptions.isVisible = consentUpdateComplete && !keyboardVisible &&
-            consentInformation.privacyOptionsRequirementStatus ==
+    private fun updateAdVisibility() {
+        binding.adsSection.isVisible = isBannerAdVisible && !keyboardVisible
+        binding.adPrivacyOptions.isVisible = adConsentRefreshComplete && !keyboardVisible &&
+            adConsentInformation.privacyOptionsRequirementStatus ==
                 ConsentInformation.PrivacyOptionsRequirementStatus.REQUIRED
     }
 
@@ -231,7 +209,4 @@ class SignActivity : BaseActivity<LoginActivityViewModel, LoginActivityBinding>(
 
     }
 
-    private companion object {
-        const val POLICY_TAG = "login_policy"
-    }
 }

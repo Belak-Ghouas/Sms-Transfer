@@ -4,9 +4,12 @@ import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import android.util.Log
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.app.NotificationManagerCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
@@ -20,9 +23,12 @@ import com.google.android.play.core.review.ReviewManagerFactory
 import com.google.android.ump.ConsentInformation
 import com.google.android.ump.ConsentRequestParameters
 import com.google.android.ump.UserMessagingPlatform
+import com.google.firebase.messaging.FirebaseMessaging
+import com.sms.pipe.BuildConfig
 import com.sms.pipe.R
 import com.sms.pipe.databinding.ActivityMainBinding
 import com.sms.pipe.di.mainActivityModule
+import com.sms.pipe.services.AnnouncementMessagingService
 import com.sms.pipe.utils.ARG_APPLET_TYPE
 import com.sms.pipe.utils.ARG_IS_TERMS_NEED_ACCEPT
 import com.sms.pipe.utils.PLAY_STORE_BASE_URL
@@ -34,6 +40,7 @@ import com.sms.pipe.view.model.AppletType
 import org.greenrobot.eventbus.EventBus
 import org.koin.core.module.Module
 import androidx.core.net.toUri
+import androidx.core.content.edit
 
 
 const val PERMISSION_REQUEST_CODE = 99
@@ -43,20 +50,28 @@ class MainActivity : BaseActivity<MainActivityViewModel, ActivityMainBinding>() 
 
     var needRefresh = false
     private var pendingAppletType: AppletType? = null
+    private val announcementPermission = registerForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        if (granted) enableAnnouncements()
+        else showIndefiniteSnackBar(
+            getString(R.string.app_announcements_permission_denied), getString(R.string.action_close)
+        )
+    }
 
     // The bottom navigation bar keeps itself above the system navigation bar.
     override val padsBottomInset = false
     private var isFirstTime = true
-    private val consentInformation by lazy {
+    private val adConsentInformation by lazy {
         UserMessagingPlatform.getConsentInformation(this)
     }
-    private var consentRequested = false
-    private val bannerController by lazy {
+    private var adConsentFlowStarted = false
+    private val bannerAdController by lazy {
         BannerAdController(
             this, binding.container, binding.adContainer,
             getString(R.string.admob_banner_ad_unit_id),
-            { consentInformation.canRequestAds() },
-            { updateAdPrivacyOptions() }
+            { adConsentInformation.canRequestAds() },
+            { updateAdPrivacyOptionsState() }
         )
     }
     private val _adPrivacyOptionsRequired = MutableLiveData(false)
@@ -82,7 +97,7 @@ class MainActivity : BaseActivity<MainActivityViewModel, ActivityMainBinding>() 
         showPrivacyPolicy()
         navController.addOnDestinationChangedListener { _, destination, _ ->
             if (destination.id != R.id.privacyPolicy && activityViewModel.didUserReadPolicy()) {
-                requestAdConsent()
+                startAdConsentFlow()
             }
         }
     }
@@ -92,41 +107,113 @@ class MainActivity : BaseActivity<MainActivityViewModel, ActivityMainBinding>() 
         super.onSaveInstanceState(outState)
     }
 
-    private fun requestAdConsent() {
-        if (consentRequested || isFinishing || isDestroyed) return
-        consentRequested = true
-        consentInformation.requestConsentInfoUpdate(
+    private fun startAdConsentFlow() {
+        if (adConsentFlowStarted || isFinishing || isDestroyed) return
+        adConsentFlowStarted = true
+        adConsentInformation.requestConsentInfoUpdate(
             this,
             ConsentRequestParameters.Builder().build(),
             {
                 if (isFinishing || isDestroyed) return@requestConsentInfoUpdate
-                updateAdPrivacyOptions()
+                updateAdPrivacyOptionsState()
                 UserMessagingPlatform.loadAndShowConsentFormIfRequired(this) { error ->
                     if (isFinishing || isDestroyed) return@loadAndShowConsentFormIfRequired
                     if (error != null) {
                         Log.w("AdMob", "Consent form failed (${error.errorCode}): ${error.message}")
                     }
-                    completeAdConsent()
+                    onAdConsentFlowFinished()
                 }
             },
             { error ->
                 if (!isFinishing && !isDestroyed) {
                     Log.w("AdMob", "Consent update failed (${error.errorCode}): ${error.message}")
-                    completeAdConsent()
+                    onAdConsentFlowFinished()
                 }
             }
         )
     }
 
-    private fun completeAdConsent() {
-        updateAdPrivacyOptions()
-        bannerController.start()
-        checkReviews()
+    private fun onAdConsentFlowFinished() {
+        updateAdPrivacyOptionsState()
+        bannerAdController.start()
+        val preferences = getSharedPreferences("announcements", MODE_PRIVATE)
+        if (!preferences.getBoolean("prompt_shown", false)) {
+            requestAnnouncementPermission()
+        } else {
+            checkReviews()
+        }
     }
 
-    private fun updateAdPrivacyOptions() {
+    fun showAnnouncementOptions() {
+        val previouslyRequested = getSharedPreferences("announcements", MODE_PRIVATE)
+            .getBoolean("prompt_shown", false)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            ContextCompat.checkSelfPermission(
+                this, Manifest.permission.POST_NOTIFICATIONS
+            ) != PackageManager.PERMISSION_GRANTED &&
+            (!previouslyRequested || ActivityCompat.shouldShowRequestPermissionRationale(
+                this, Manifest.permission.POST_NOTIFICATIONS
+            ))
+        ) {
+            requestAnnouncementPermission()
+        } else {
+            getSharedPreferences("announcements", MODE_PRIVATE)
+                .edit { putBoolean("prompt_shown", true) }
+            enableAnnouncements()
+            openAnnouncementSettings()
+        }
+    }
+
+    private fun requestAnnouncementPermission() {
+        getSharedPreferences("announcements", MODE_PRIVATE)
+            .edit { putBoolean("prompt_shown", true) }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            ContextCompat.checkSelfPermission(
+                this, Manifest.permission.POST_NOTIFICATIONS
+            ) != PackageManager.PERMISSION_GRANTED
+        ) {
+            announcementPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+        } else {
+            enableAnnouncements()
+        }
+    }
+
+    private fun enableAnnouncements() {
+        FirebaseMessaging.getInstance().isAutoInitEnabled = true
+        FirebaseMessaging.getInstance().token.addOnSuccessListener { token ->
+            if (BuildConfig.DEBUG) {
+                Log.d("FCM_TEST", token)
+            }
+        }.addOnFailureListener { error ->
+            Log.w("Announcements", "Could not register for announcements", error)
+            if (!isFinishing && !isDestroyed) {
+                showIndefiniteSnackBar(
+                    getString(R.string.app_announcements_registration_failed),
+                    getString(R.string.action_close)
+                )
+            }
+        }
+    }
+
+    private fun openAnnouncementSettings() {
+        val settings = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
+            !NotificationManagerCompat.from(this).areNotificationsEnabled()
+        ) {
+            Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                .putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
+        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            Intent(Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS)
+                .putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
+                .putExtra(Settings.EXTRA_CHANNEL_ID, AnnouncementMessagingService.CHANNEL_ID)
+        } else {
+            Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null))
+        }
+        startActivity(settings)
+    }
+
+    private fun updateAdPrivacyOptionsState() {
         _adPrivacyOptionsRequired.value =
-            consentInformation.privacyOptionsRequirementStatus ==
+            adConsentInformation.privacyOptionsRequirementStatus ==
                 ConsentInformation.PrivacyOptionsRequirementStatus.REQUIRED
         binding.adsSection.isVisible = binding.adContainer.isVisible
     }
@@ -135,7 +222,7 @@ class MainActivity : BaseActivity<MainActivityViewModel, ActivityMainBinding>() 
         if (_adPrivacyOptionsRequired.value != true || _adPrivacyOptionsEnabled.value != true ||
             isFinishing || isDestroyed) return
         // Stop refreshing the old banner while the user changes their choices.
-        bannerController.clear()
+        bannerAdController.clear()
         _adPrivacyOptionsEnabled.value = false
         UserMessagingPlatform.showPrivacyOptionsForm(this) { error ->
             if (isFinishing || isDestroyed) return@showPrivacyOptionsForm
@@ -144,8 +231,8 @@ class MainActivity : BaseActivity<MainActivityViewModel, ActivityMainBinding>() 
                 Log.w("AdMob", "Privacy options failed (${error.errorCode}): ${error.message}")
                 showIndefiniteSnackBar(getString(R.string.ad_privacy_error), getString(R.string.action_close))
             }
-            updateAdPrivacyOptions()
-            bannerController.start()
+            updateAdPrivacyOptionsState()
+            bannerAdController.start()
         }
     }
 
