@@ -115,6 +115,7 @@ class UserRemoteDataSourceImpl(
                 val loginResponse = userApi.refreshData("Bearer $token")
                 if (loginResponse.isSuccessful) {
                     loginResponse.body()?.user?.let {
+                        it.token = loginResponse.body()?.token
                         it.logged = true
                         Result.Success(it)
                     } ?: kotlin.run {
@@ -127,7 +128,7 @@ class UserRemoteDataSourceImpl(
 
                 Result.Failure(errorCode = NO_NETWORK, "no network")
             }
-        } catch (exception: Exception) {
+        } catch (_: Exception) {
             return Result.Failure(errorCode = NO_NETWORK, "no network")
         }
     }
@@ -145,7 +146,7 @@ class UserRemoteDataSourceImpl(
             } else {
                 Result.Failure(errorCode = NO_NETWORK, "no network")
             }
-        } catch (exception: Exception) {
+        } catch (_: Exception) {
             Result.Failure(errorCode = INTERNAL_ERROR, "Something goes wrong")
         }
     }

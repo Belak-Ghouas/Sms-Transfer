@@ -13,6 +13,10 @@ class SecureDataStoreImpl(
         get() = userLocalDataSource.userSession()?.email ?: ""
 
     override fun store(key: String, value: String) {
+        store(key, value, email)
+    }
+
+    override fun store(key: String, value: String, email: String) {
         encryptedSharedPreferences.edit().putString(key + email, value).apply()
     }
 
@@ -21,6 +25,10 @@ class SecureDataStoreImpl(
     }
 
     override fun getString(key: String): String {
+        return getString(key, email)
+    }
+
+    override fun getString(key: String, email: String): String {
         return encryptedSharedPreferences.getString(key + email, "") ?: ""
     }
 
